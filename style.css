@@ -188,9 +188,15 @@ h1 + .project-index { margin-top: .85rem; }
 .project-links :is(.related-reading, .research-story) { margin-top: 0; }
 .research-topics .project-links .project-methods { margin: 0; color: var(--minor); font-size: .93rem; }
 /* Research directions: three short lines under the page intro. */
-.research-directions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem clamp(1rem, 2.6vw, 2.2rem); margin: clamp(1.4rem, 2.6vw, 2rem) 0 0; padding: 0; list-style: none; }
+:root { --dir-gap: clamp(1rem, 2.6vw, 2.2rem); }
+.research-directions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem var(--dir-gap); margin: clamp(1.4rem, 2.6vw, 2rem) 0 0; padding: 0; list-style: none; }
 .research-directions li { padding-top: .8rem; border-top: 2px solid var(--accent); color: var(--muted); font-size: 1rem; line-height: 1.5; }
 .direction-name { display: block; margin-bottom: .2rem; color: var(--ink); font-weight: 600; }
+/* Chinese blurbs wrap in even halves rather than leaving two or three characters on a line of their own. */
+:lang(zh-Hans) .research-directions li { text-wrap: balance; }
+/* Page intros end on a line of the grid below them: the second direction column on Research, the first method card on Methods once that card is wide enough to read comfortably. */
+@media (min-width: 45.01rem) { [data-page="research"] .section-intro { max-width: calc((100% - 2 * var(--dir-gap)) / 3 * 2 + var(--dir-gap)); } }
+@media (min-width: 64rem) { [data-page="methods"] .section-intro { max-width: calc((100% - 1.35rem) / 2); } }
 /* Current work: no data yet, so the method drawing sits beside the text. */
 #project-columbia { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 3.5rem); }
 #project-columbia > h3 { grid-column: 1 / -1; }
