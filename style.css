@@ -194,9 +194,8 @@ h1 + .project-index { margin-top: .85rem; }
 .direction-name { display: block; margin-bottom: .2rem; color: var(--ink); font-weight: 600; }
 /* Chinese blurbs wrap in even halves rather than leaving two or three characters on a line of their own. */
 :lang(zh-Hans) .research-directions li { text-wrap: balance; }
-/* Page intros end on a line of the grid below them: the second direction column on Research, the first method card on Methods once that card is wide enough to read comfortably. */
-@media (min-width: 45.01rem) { [data-page="research"] .section-intro { max-width: calc((100% - 2 * var(--dir-gap)) / 3 * 2 + var(--dir-gap)); } }
-@media (min-width: 64rem) { [data-page="methods"] .section-intro { max-width: calc((100% - 1.35rem) / 2); } }
+/* The Research and Methods intros run the full width, ending at the same edge as the grid below them. */
+:is([data-page="research"], [data-page="methods"]) .section-intro { max-width: none; }
 /* Current work: no data yet, so the method drawing sits beside the text. */
 #project-columbia { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 3.5rem); }
 #project-columbia > h3 { grid-column: 1 / -1; }
