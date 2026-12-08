@@ -477,16 +477,19 @@ sup:is(.co-first, .correspondence, .mentee) { font-size: .8em; line-height: 0; }
 
 /* About */
 .profile-subheading { margin-top: 1.4rem; font-size: 1.2rem; letter-spacing: -.03em; }
-.about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(15rem, 20rem); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: 1.5rem; }
-.about-body p { max-width: 69ch; }
+/* The text column is capped so paragraphs, lists and the mentee grid all end at one right edge; the card sits at the page's right edge. */
+.about-layout { display: grid; grid-template-columns: minmax(0, 46rem) minmax(15rem, 20rem); justify-content: space-between; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; margin-top: 1.5rem; }
+.about-body { max-width: 46rem; }
 .about-body > p:first-child { margin-top: 0; }
-.about-body .honors-list { margin-top: .4rem; max-width: 52rem; }
+.about-body .honors-list { margin-top: .4rem; }
 .about-body .honors-list li { padding-block: .7rem; }
 /* Mentees: name over the university of their Ph.D. program, in as many columns as fit. */
 .mentee-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); column-gap: 1.6rem; margin: .5rem 0 0; padding: 0; list-style: none; }
 .mentee-list li { display: flex; flex-direction: column; gap: .05rem; padding-block: .6rem; border-top: 1px solid var(--line); }
 .mentee-name { color: var(--ink); font-weight: 560; }
 .mentee-where { color: var(--muted); font-size: .93rem; line-height: 1.4; }
+/* Keeps a name such as Urbana-Champaign on one line, except on the narrowest phones where it would overflow its column. */
+@media (min-width: 23rem) { .nowrap { white-space: nowrap; } }
 @media (max-width: 44rem) { .mentee-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.1rem; } }
 .about-card { padding: 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; }
 @media (min-width: 52.01rem) { .about-card { position: sticky; top: 6.2rem; } }
@@ -499,7 +502,7 @@ sup:is(.co-first, .correspondence, .mentee) { font-size: .8em; line-height: 0; }
 .about-card .contact-links { margin-top: 1rem; gap: .1rem; font-size: .95rem; }
 .about-card .contact-links a { display: inline-block; padding-block: .2rem; overflow-wrap: anywhere; }
 .about-heading { margin-top: clamp(2.4rem, 4vw, 3.4rem); font-family: var(--display); font-size: clamp(1.45rem, 2.2vw, 1.9rem); font-weight: 560; line-height: 1.2; letter-spacing: -.03em; }
-.about-heading + .honors-list { margin-top: .5rem; max-width: 52rem; }
+.about-heading + .honors-list { margin-top: .5rem; }
 
 /* Image viewer */
 .image-viewer { width: min(69rem,calc(100% - 1.5rem)); max-height: 94vh; max-height: 94dvh; overflow: auto; padding: clamp(1rem,2.2vw,1.75rem); margin: auto; border-radius: 1rem; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
