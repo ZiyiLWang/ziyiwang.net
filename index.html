@@ -2,6 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="utf-8">
+    <!-- At the bare address, open the Chinese home page for a visitor who chose Chinese before, or, with no choice saved, whose device language is Chinese. A visitor's own choice wins; moving around the site never redirects. -->
+    <script>try{if(location.pathname.slice(-1)==='/'){var l=localStorage.getItem('ziyi-language');if(l==='zh-Hans'||(!l&&/^zh\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||'')&&!(document.referrer&&new URL(document.referrer).host===location.host)))location.replace('zh.html'+location.search+location.hash)}}catch(e){}</script>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Ziyi Wang, Postdoctoral Research Scientist in Chemistry at Columbia University. Research on low-dimensional quantum materials.">
     <meta name="theme-color" content="#151a17">
