@@ -46,6 +46,9 @@
   --accent: #d5e899;
   --on-accent: #1c281c;
   --mark: #b6ce72;
+  --logo-tile: #1c231e;
+  --logo-ink: #d5e899;
+  --logo-edge: var(--line);
   --paper: #e3e8df;
   --warm: #e0bd6a;
   --cool: #8cc8e8;
@@ -74,6 +77,9 @@
   --accent: #315d43;
   --on-accent: #ffffff;
   --mark: #456944;
+  --logo-tile: #d5e899;
+  --logo-ink: #151a17;
+  --logo-edge: transparent;
   --paper: #ffffff;
   --warm: #8f6a1c;
   --cool: #2b74a3;
@@ -117,7 +123,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .nav-inner { min-height: 4.5rem; display: flex; align-items: center; gap: clamp(1rem,2.3vw,2.5rem); }
 .home-link { display: inline-flex; align-items: center; gap: .65rem; color: var(--ink); font-family: var(--display); font-size: 1.14rem; font-weight: 600; letter-spacing: -.025em; text-decoration: none; white-space: nowrap; }
-.brand-symbol { width: .36rem; height: 1.13rem; background: var(--mark); transform: skew(-14deg); display: inline-block; }
+/* The Z+王 mark: a Z with a crossbar whose three bars also read as 王. Tile and stroke follow the theme. */
+.brand-mark { width: 1.75rem; height: 1.75rem; flex: none; display: block; border-radius: .38rem; box-shadow: 0 0 0 1px var(--logo-edge); }
+.brand-mark rect { fill: var(--logo-tile); }
+.brand-mark path { fill: none; stroke: var(--logo-ink); stroke-width: 3.4; stroke-linecap: square; }
 .locale-link { color: var(--ink); text-decoration: none; white-space: nowrap; padding: .38rem .8rem; font-weight: 600; font-size: .91rem; border: 1px solid var(--line); border-radius: .35rem; }
 .locale-link:hover { text-decoration: underline; }
 .masthead nav { display: flex; align-items: center; justify-content: center; flex: 1; gap: clamp(.75rem,1.6vw,1.65rem); }
@@ -688,6 +697,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
     color-scheme: light;
     --bg: #fff; --surface: #fff; --ink: #000; --muted: #222; --minor: #444;
     --line: #bbb; --accent: #000; --on-accent: #fff; --mark: #000; --paper: #fff;
+    --logo-tile: #fff; --logo-ink: #000;
   }
   .masthead { position: static; backdrop-filter: none; }
   .masthead nav, .nav-tools, .section-nav, .project-index, .skip-link, .gallery-picks, .gallery-controls,

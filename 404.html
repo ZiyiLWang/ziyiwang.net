@@ -8,12 +8,12 @@
     <title>Page not found · Ziyi Wang</title>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="/style.css">
-    <script>try{var t=localStorage.getItem('ziyi-theme');if(t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
+    <script>try{var t=localStorage.getItem('ziyi-theme');if(t==='light'){document.documentElement.dataset.theme=t;var i=document.querySelector('link[rel=icon][type="image/svg+xml"]');if(i)i.href=i.href.replace('favicon.svg','favicon-light.svg')}}catch(e){}</script>
   </head>
   <body data-page="not-found">
     <div class="page" id="top">
       <header class="masthead"><div class="nav-inner">
-        <a class="home-link" href="/index.html"><span class="brand-symbol" aria-hidden="true"></span>Ziyi Wang</a>
+        <a class="home-link" href="/index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7"/><path d="M8.5 8.5H23.5L8.5 23.5H24.5M11 16H21"/></svg>Ziyi Wang</a>
       </div></header>
       <main id="main">
         <section class="content-section not-found">

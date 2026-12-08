@@ -12,6 +12,9 @@ if (themeButton) {
     themeButton.setAttribute('aria-label', themeWords[next]);
     themeButton.title = themeWords[next];
     for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.content = activeTheme() === 'dark' ? '#151a17' : '#f4f7f3';
+    // The tab icon follows the theme too: dark tile for dark, light-green tile for light.
+    for (const icon of document.querySelectorAll('link[rel="icon"][type="image/svg+xml"]'))
+      icon.href = icon.href.replace(/favicon(-light)?\.svg/, activeTheme() === 'dark' ? 'favicon.svg' : 'favicon-light.svg');
   }
   themeButton.addEventListener('click', () => {
     if (activeTheme() === 'dark') root.dataset.theme = 'light';
