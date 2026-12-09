@@ -95,6 +95,8 @@ body { line-height: 1.62; }
 button { font: inherit; cursor: pointer; }
 h1,h2,h3,h4,p { margin: 0; }
 p, li, figcaption { text-wrap: pretty; }
+/* Safari's "pretty" evens out every line of a paragraph; Chinese text should fill each line to the edge instead. */
+:lang(zh-Hans) :is(p, li, figcaption):not(.pub-authors, .pub-venue, .pub-links, .talk-meta, .news-meta) { text-wrap: wrap; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
@@ -634,6 +636,8 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .identity > div { flex: 1 1 auto; min-width: 0; }
 .portrait { width: clamp(4.65rem, 6.5vw, 6rem); height: auto; border-radius: .6rem; }
 .identity h1 { font: 590 clamp(1.55rem, 2.3vw, 2.25rem)/1.13 var(--display); letter-spacing: -.035em; }
+/* Method names on Research stay whole (a Chinese line could split one, e.g. 扫描探针显微|技术). */
+:lang(zh-Hans) .project-methods a { white-space: nowrap; }
 .affiliation { color: var(--muted); margin-top: .38rem; font-size: .94rem; line-height: 1.4; text-wrap: wrap; }
 .hero-statement {
   margin-block: clamp(1.65rem, 2.7vw, 2.55rem) 1rem;
