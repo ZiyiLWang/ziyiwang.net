@@ -95,6 +95,8 @@ body { line-height: 1.62; }
 button { font: inherit; cursor: pointer; }
 h1,h2,h3,h4,p { margin: 0; }
 p, li, figcaption { text-wrap: pretty; }
+/* Citation and talk details fill each line in order, so a journal name stays whole and a badge moves down on its own. */
+.pub-venue, .talk-meta, .news-meta { text-wrap: wrap; }
 /* Safari's "pretty" evens out every line of a paragraph; Chinese text should fill each line to the edge instead. */
 :lang(zh-Hans) :is(p, li, figcaption):not(.pub-authors, .pub-venue, .pub-links, .talk-meta) { text-wrap: wrap; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
@@ -480,7 +482,8 @@ h1 + .project-index { margin-top: .85rem; }
 /* Each paper: title, then the journal (easy to scan), then the authors, then its links. */
 .publications-list .pub-venue { margin-top: .3rem; color: var(--ink); font-size: .98rem; }
 .pub-venue cite { color: var(--accent); font-weight: 650; }
-.pub-role { margin: 0 0 0 .55rem; }
+/* The gap before the badge is an en space in the text, so a badge that moves to a new line starts flush left. */
+.pub-role { margin: 0; }
 /* Resources: a short numbered reading order at the top of the starter kit. */
 .start-path-lead { padding-top: 1.2rem; color: var(--muted); font-size: .95rem; }
 .start-path { margin: .55rem 0 0; padding-left: 1.45rem; color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
@@ -491,7 +494,7 @@ h1 + .project-index { margin-top: .85rem; }
 .publications-list .pub-links { display: flex; flex-wrap: wrap; gap: .1rem 1.15rem; margin-top: .45rem; font-size: .9rem; }
 .pub-links a { display: inline-block; padding-block: .15rem; font-weight: 600; }
 .pub-filter { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.45rem 0 1rem; }
-.pub-filter button { font-weight: 550; font-size: .94rem; padding: .43rem .85rem; border-radius: .4rem; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
+.pub-filter button { white-space: nowrap; font-weight: 550; font-size: .94rem; padding: .43rem .85rem; border-radius: .4rem; border: 1px solid var(--line); background: var(--surface); color: var(--muted); }
 .pub-filter button span { font-size: .84em; margin-left: .35em; font-variant-numeric: tabular-nums; }
 .pub-filter button[aria-pressed="true"] { color: var(--on-accent); background: var(--accent); border-color: var(--accent); }
 .co-first, .correspondence, .mentee { color: var(--accent); }
@@ -501,6 +504,8 @@ sup:is(.co-first, .correspondence, .mentee) { font-size: .8em; line-height: 0; }
 .honors-list { margin-top: 1.45rem; }
 .honors-list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; }
 .honors-list li > span { color: var(--accent); font-weight: 600; }
+/* Phones: an award's organisation starts its own line, so no name is split across lines. */
+@media (max-width: 44rem) { .honor-org { display: block; } }
 
 /* About */
 .profile-subheading { margin-top: 1.4rem; font-size: 1.2rem; letter-spacing: -.03em; }
@@ -559,6 +564,11 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .footer-links a { display: inline-block; padding-block: .3rem; color: var(--ink); font-size: .92rem; }
 .footer-meta { grid-column: 1 / -1; color: var(--minor); font-size: .85rem; }
 .footer-meta a { color: inherit; display: inline-block; padding-block: .3rem; }
+/* Each footer piece stays whole; the dot before a piece that starts a new line falls outside the clip. */
+.footer-meta { overflow: hidden; margin-left: -.25rem; padding-left: .25rem; }
+.meta-items { display: flex; flex-wrap: wrap; align-items: baseline; margin-left: -1.1em; }
+.meta-items > span { white-space: nowrap; }
+.meta-items > span::before { content: "·"; content: "·" / ""; display: inline-block; width: 1.1em; text-align: center; }
 .not-found { min-height: 55vh; }
 .not-found .section-intro + .section-intro { margin-top: .6rem; }
 
@@ -643,6 +653,8 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .identity h1 { font: 590 clamp(1.55rem, 2.3vw, 2.25rem)/1.13 var(--display); letter-spacing: -.035em; }
 /* Method names on Research stay whole (a Chinese line could split one, e.g. 扫描探针显微|技术). */
 :lang(zh-Hans) :is(.project-methods, .method-uses) a { white-space: nowrap; }
+/* English method names fit whole from 360px up. */
+@media (min-width: 22.5rem) { :is(.project-methods, .method-uses) a { white-space: nowrap; } }
 .affiliation { color: var(--muted); margin-top: .38rem; font-size: .94rem; line-height: 1.4; text-wrap: wrap; }
 .hero-statement {
   margin-block: clamp(1.65rem, 2.7vw, 2.55rem) 1rem;
@@ -743,7 +755,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   }
   .masthead { position: static; backdrop-filter: none; }
   .masthead nav, .nav-tools, .section-nav, .project-index, .skip-link, .gallery-picks, .gallery-controls,
-  .pub-filter, .news-years, .jump-links, .image-viewer, .footer-meta a { display: none !important; }
+  .pub-filter, .news-years, .jump-links, .image-viewer, .meta-items > span:last-child { display: none !important; }
   .site-footer::before, .introduction::before { display: none; }
   .research-topics article, .publications-list li, .talks-list li, .news-item, .news-featured, .method-grid article { break-inside: avoid; }
   a { text-decoration: none; }
