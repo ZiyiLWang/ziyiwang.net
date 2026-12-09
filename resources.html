@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="An STM starter kit: notes and readings on scanning tunneling microscopy for anyone new to the technique, covering the basics, textbooks, classic papers, software and presenting STM data.">
+    <meta name="theme-color" content="#151a17">
+    <meta name="color-scheme" content="dark light">
+    <title>Resources · Ziyi Wang</title>
+    <link rel="icon" href="favicon.svg?v=0be8bc51" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png?v=0be8bc51" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=0be8bc51">
+    <link rel="alternate" hreflang="en" href="https://www.ziyiwang.net/resources.html">
+    <link rel="alternate" hreflang="zh-Hans" href="https://www.ziyiwang.net/zh-resources.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.ziyiwang.net/resources.html">
+    <link rel="canonical" href="https://www.ziyiwang.net/resources.html">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.ziyiwang.net/resources.html">
+    <meta property="og:site_name" content="Ziyi Wang">
+    <meta property="og:title" content="STM starter kit · Ziyi Wang">
+    <meta property="og:description" content="Notes and readings on scanning tunneling microscopy for anyone new to the technique.">
+    <meta property="og:image" content="https://www.ziyiwang.net/assets/og-card.jpg?v=2">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Ziyi Wang: quantum materials, atom by atom. An STM image of a molecular kagome lattice.">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <script>try{var t=localStorage.getItem('ziyi-theme');if(t==='light'){document.documentElement.dataset.theme=t;document.querySelectorAll('link[rel$=icon]').forEach(function(l){l.href=l.href.replace(/(favicon(-32)?|apple-touch-icon)\.(svg|png)/,'$1-light.$3')})}}catch(e){}</script>
+    <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=099f56f2">
+    <script src="gallery.js?v=c3c50a16" defer></script>
+  </head>
+  <body data-page="resources">
+    <div class="page" id="top">
+      <a class="skip-link" href="#main">Skip to content</a>
+      <header class="masthead"><div class="nav-inner">
+        <a class="home-link" href="index.html"><svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="7"/><path d="M8.5 8.5H23.5L8.5 23.5H24.5M11 16H21"/></svg>Ziyi Wang</a>
+        <nav id="site-nav" aria-label="Main navigation">
+          <a href="research.html">Research</a><a href="publications.html">Publications</a><a href="talks.html">Talks</a><a href="news.html">News</a><a href="resources.html" aria-current="page">Resources</a><a href="about.html">About &amp; CV</a></nav>
+        <div class="nav-tools">
+          <button class="theme-toggle" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.25" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.75a8.25 8.25 0 0 1 0 16.5z" fill="currentColor"/></svg></button>
+          <a class="locale-link" href="zh-resources.html" hreflang="zh-Hans" lang="zh-Hans">中文</a>
+          <button class="menu-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+        </div>
+      </div>
+      </header>
+
+      <main id="main">
+        <section class="content-section" id="stm-starter-kit" aria-labelledby="resources-title">
+          <h1 id="resources-title">STM starter kit</h1>
+          <p class="section-intro">Notes and readings I&nbsp;have found useful in scanning tunneling microscopy, gathered here for anyone new to the technique: a few basics, books, papers and software for going further, and some practices for presenting STM data. For how I&nbsp;use these methods in my own work, see <a href="methods.html">Methods</a>.</p>
+          <nav class="jump-links" aria-label="Sections on this page"><a href="#start-here">Start here</a><a href="#ideas">Basics</a><a href="#introductions">Introductions</a><a href="#textbooks">Textbooks</a><a href="#classics">Classic papers</a><a href="#spectroscopy">Spectroscopy</a><a href="#software">Software</a><a href="#presenting">Presenting data</a></nav>
+
+          <div class="pub-year" id="start-here"><h2 class="publication-group">Start here</h2>
+          <div class="start-path-body">
+          <p class="start-path-lead">A suggested order for the first few weeks:</p>
+          <ol class="start-path">
+            <li><a href="https://www.youtube.com/watch?v=oSCX78-8-q0"><cite>A Boy and His Atom</cite></a>, IBM’s two-minute film, for a first look at what an STM can do.</li>
+            <li><a href="https://doi.org/10.1103/RevModPhys.59.615">Binnig and Rohrer’s Nobel lecture</a>, on how the instrument came about.</li>
+            <li>The seven short notes in <a href="#ideas">A few basics</a>, just below.</li>
+            <li><a href="https://doi.org/10.1007/978-3-662-45240-0">Voigtländer’s textbook</a>, read alongside your first measurements.</li>
+            <li><a href="https://doi.org/10.1126/science.262.5131.218">The quantum corral paper</a>, for what a d<i>I</i>/d<i>V</i> map can&nbsp;show.</li>
+          </ol>
+          </div></div>
+
+          <div class="pub-year" id="ideas"><h2 class="publication-group">A few basics</h2>
+          <ul class="talks-list">
+            <li><h3>The current is extremely sensitive to distance</h3><p>The tunneling current falls about tenfold for every ångström the tip moves away. Almost all of it flows through the atom at the very end of the tip, which is why an STM resolves single atoms.</p></li>
+            <li><h3>An image mixes height and electronic states</h3><p>In constant-current mode, feedback moves the tip to keep the current <i>I</i> fixed, so the image follows the electronic states as well as the atoms. At negative sample bias <i>V</i>, electrons tunnel out of the sample’s filled states; at positive bias, into its empty states. The same molecule can look completely different at different biases.</p></li>
+            <li><h3>d<i>I</i>/d<i>V</i> maps the local density of states</h3><p>A small oscillation added to the bias, read out with a lock-in amplifier, gives d<i>I</i>/d<i>V</i>. It is roughly proportional to the sample’s density of states beneath the tip, at energy <i>eV</i> from the Fermi level. Measured at every point of an image, it shows where each state sits.</p></li>
+            <li><h3>Temperature sets the energy resolution</h3><p>Thermal smearing broadens every spectral feature by about 3.5&nbsp;<i>k</i><sub>B</sub><i>T</i>, roughly 1.3&nbsp;meV at 4.2&nbsp;K, and the lock-in oscillation adds broadening of its own. The oscillation therefore needs to stay smaller than the features you want to resolve.</p></li>
+            <li><h3>Ultrahigh vacuum keeps the surface clean</h3><p>At 10<sup>−6</sup>&nbsp;mbar a clean surface is covered by gas molecules in about a second; at 10<sup>−10</sup>&nbsp;mbar it stays clean for hours. Low temperature also keeps adsorbed molecules from moving.</p></li>
+            <li><h3>The tip shapes every image</h3><p>Every image is a joint product of tip and sample. Picking up a single CO molecule gives a well-defined tip, and with noncontact AFM it resolves the bonds inside a&nbsp;molecule.</p></li>
+            <li><h3>Au(111) is a good test of the tip</h3><p>Clean metal is a good place to test a tip before measuring a sample. On Au(111), a good tip shows the herringbone reconstruction and a sharp step in d<i>I</i>/d<i>V</i> near −0.5&nbsp;V, where the surface state begins. If every feature appears twice, the tip has two apexes. A gentle poke into the gold or a voltage pulse can often reshape a poor tip.</p></li>
+          </ul></div>
+
+          <div class="pub-year" id="introductions"><h2 class="publication-group">Introductions</h2>
+          <ul class="publications-list">
+            <li>
+              <h3><a href="https://doi.org/10.1103/RevModPhys.59.615">Scanning tunneling microscopy—from birth to adolescence</a></h3>
+              <p class="pub-venue">G. Binnig &amp; H. Rohrer, <cite>Reviews of Modern Physics</cite> 59, 615 (1987)</p>
+              <p>Their Nobel lecture: how the instrument came about, told by the two people who invented it. An easy first read.</p>
+            </li>
+            <li>
+              <h3><a href="https://www.youtube.com/watch?v=oSCX78-8-q0">A Boy and His Atom: The World’s Smallest Movie</a></h3>
+              <p class="pub-venue">IBM Research, YouTube video (2013)</p>
+              <p>A stop-motion film made by moving carbon monoxide molecules on copper with an STM tip, one frame at a time. Under two minutes, and the quickest way to see what atom manipulation means.</p>
+            </li>
+          </ul></div>
+
+          <div class="pub-year" id="textbooks"><h2 class="publication-group">Textbooks</h2>
+          <ul class="publications-list">
+            <li>
+              <h3><a href="https://doi.org/10.1007/978-3-662-45240-0">Scanning Probe Microscopy: Atomic Force Microscopy and Scanning Tunneling Microscopy</a></h3>
+              <p class="pub-venue">B. Voigtländer, Springer (2015)</p>
+              <p>A graduate textbook with STM and AFM side by side, strong on practice: instrument design, electronics, the lock-in technique, image processing and artifacts.</p>
+            </li>
+            <li>
+              <h3><a href="https://doi.org/10.1093/oso/9780198856559.001.0001">Introduction to Scanning Tunneling Microscopy</a></h3>
+              <p class="pub-venue">C. J. Chen, Oxford University Press, 3rd edition (2021)</p>
+              <p>The standard reference. The first half covers tunneling theory and how images form; the second covers scanners, vibration isolation, tip treatment and spectroscopy.</p>
+            </li>
+          </ul></div>
+
+          <div class="pub-year" id="classics"><h2 class="publication-group">Classic papers</h2>
+          <ul class="publications-list">
+            <li>
+              <h3><a href="https://doi.org/10.1103/PhysRevLett.50.120">7&nbsp;×&nbsp;7 Reconstruction on Si(111) Resolved in Real Space</a></h3>
+              <p class="pub-venue">G. Binnig et al., <cite>Physical Review Letters</cite> 50, 120 (1983)</p>
+              <p>The image that won over surface scientists: a long-debated surface structure, seen directly.</p>
+            </li>
+            <li>
+              <h3><a href="https://doi.org/10.1103/PhysRevB.31.805">Theory of the scanning tunneling microscope</a></h3>
+              <p class="pub-venue">J. Tersoff &amp; D. R. Hamann, <cite>Physical Review B</cite> 31, 805 (1985)</p>
+              <p>Why an STM image reflects the sample’s local density of states. The model most of the field still uses to read images.</p>
+            </li>
+            <li>
+              <h3><a href="https://doi.org/10.1038/344524a0">Positioning single atoms with a scanning tunnelling microscope</a></h3>
+              <p class="pub-venue">D. M. Eigler &amp; E. K. Schweizer, <cite>Nature</cite> 344, 524 (1990)</p>
+              <p>Xenon atoms arranged into the letters IBM: the start of atom manipulation.</p>
+            </li>
+            <li>
+              <h3><a href="https://doi.org/10.1126/science.262.5131.218">Confinement of Electrons to Quantum Corrals on a Metal Surface</a></h3>
+              <p class="pub-venue">M. F. Crommie, C. P. Lutz &amp; D. M. Eigler, <cite>Science</cite> 262, 218 (1993)</p>
+              <p>A ring of iron atoms on copper traps surface electrons, and the STM images their standing waves. Still one of the clearest pictures of quantum mechanics. Its first author, <a href="https://physics.berkeley.edu/research-faculty/crommie-group">Mike&nbsp;Crommie</a>, was my Ph.D. advisor.</p>
+            </li>
+            <li>
+              <h3><a href="https://doi.org/10.1126/science.280.5370.1732">Single-Molecule Vibrational Spectroscopy and Microscopy</a></h3>
+              <p class="pub-venue">B. C. Stipe, M. A. Rezaei &amp; W. Ho, <cite>Science</cite> 280, 1732 (1998)</p>
+              <p>Inelastic tunneling spectroscopy on a single molecule: the vibrations of one acetylene molecule.</p>
+            </li>
+            <li>
+              <h3><a href="https://doi.org/10.1126/science.1176210">The Chemical Structure of a Molecule Resolved by Atomic Force Microscopy</a></h3>
+              <p class="pub-venue">L. Gross et al., <cite>Science</cite> 325, 1110 (2009)</p>
+              <p>A CO-terminated tip resolves every bond in pentacene: the start of bond-resolved imaging.</p>
+            </li>
+          </ul></div>
+
+          <div class="pub-year" id="spectroscopy"><h2 class="publication-group">Spectroscopy</h2>
+          <ul class="publications-list">
+            <li>
+              <h3><a href="https://www.thinksrs.com/downloads/pdfs/applicationnotes/AboutLIAs.pdf">About Lock-In Amplifiers</a></h3>
+              <p class="pub-venue">Stanford Research Systems, Application Note #3 (PDF)</p>
+              <p>A short, clear explanation of how a lock-in amplifier pulls a tiny signal out of noise.</p>
+            </li>
+            <li>
+              <h3><a href="https://doi.org/10.1016/0039-6028(87)90170-1">Tunneling spectroscopy of the Si(111)2&nbsp;×&nbsp;1 surface</a></h3>
+              <p class="pub-venue">R. M. Feenstra, J. A. Stroscio &amp; A. P. Fein, <cite>Surface Science</cite> 181, 295 (1987)</p>
+              <p>The usual reference for dividing d<i>I</i>/d<i>V</i> by <i>I</i>/<i>V</i>, still used to compare spectra taken at different tip heights.</p>
+            </li>
+            <li>
+              <h3><a href="https://doi.org/10.1126/science.280.5363.567">Tunneling into a Single Magnetic Atom: Spectroscopic Evidence of the Kondo Resonance</a></h3>
+              <p class="pub-venue">V. Madhavan et al., <cite>Science</cite> 280, 567 (1998)</p>
+              <p>Spectroscopy on a single cobalt atom on gold reveals a narrow Kondo resonance with a Fano lineshape: a lesson in reading the shape of a spectrum, not just where its peaks are.</p>
+            </li>
+          </ul></div>
+
+          <div class="pub-year" id="software"><h2 class="publication-group">Software</h2>
+          <ul class="publications-list">
+            <li>
+              <h3><a href="https://gwyddion.net/">Gwyddion</a></h3>
+              <p class="pub-venue">Free and open source</p>
+              <p>Views and processes scanning probe data: levelling, filtering and line profiles, for most file formats, Nanonis and Createc included.</p>
+            </li>
+            <li>
+              <h3><a href="https://www.wsxm.eu/">WSxM</a></h3>
+              <p class="pub-venue">Free software · I. Horcas et al., <cite><a href="https://doi.org/10.1063/1.2432410">Review of Scientific Instruments</a></cite> 78, 013705 (2007)</p>
+              <p>Widely used for images and spectra. Its developers ask that papers using it cite the article above.</p>
+            </li>
+            <li>
+              <h3><a href="https://github.com/scholi/pySPM">pySPM</a></h3>
+              <p class="pub-venue">Python library, open source</p>
+              <p>Reads Nanonis .sxm images and Bruker files, among others, into Python for your own analysis scripts.</p>
+            </li>
+          </ul></div>
+
+          <div class="pub-year" id="presenting"><h2 class="publication-group">Presenting STM data</h2>
+          <ul class="publications-list">
+            <li>
+              <h3>Colour maps that do not invent features</h3>
+              <p>Rainbow maps such as jet change brightness unevenly, so they draw edges and bands that are not in the data. Perceptually uniform maps, such as viridis or Crameri’s scientific colour maps, avoid this: equal steps in the data look like equal steps in colour.</p>
+              <p class="pub-links"><a href="https://doi.org/10.1038/s41467-020-19160-7">The misuse of colour in science communication (2020)</a><a href="https://www.fabiocrameri.ch/colourmaps/">Scientific colour maps</a><a href="https://matplotlib.org/stable/users/explain/colors/colormaps.html">Choosing colormaps in Matplotlib</a></p>
+            </li>
+            <li>
+              <h3>Figures that work without colour</h3>
+              <p>Up to 8% of men have red–green colour blindness. Avoiding red–green pairs helps, and so does looking at a figure in greyscale and through a colour-blindness simulator before submitting it.</p>
+              <p class="pub-links"><a href="https://colororacle.org/">Color Oracle, a free simulator for Windows, Mac and Linux</a></p>
+            </li>
+            <li>
+              <h3>Scale bars and measurement conditions</h3>
+              <p>An image is hard to interpret without a scale bar and the bias <i>V</i> and current <i>I</i> it was taken at. For a spectrum, the set point, the bias and current at which feedback was switched off, matters too, since it fixes the tip height. A d<i>I</i>/d<i>V</i> map also needs a colour bar and the lock-in modulation amplitude.</p>
+            </li>
+            <li>
+              <h3>One colour scale for side-by-side images</h3>
+              <p>When two images or maps sit side by side, a difference in contrast can look like a difference in the sample. Giving them the same colour limits, or noting where they differ, avoids this.</p>
+            </li>
+            <li>
+              <h3>How a d<i>I</i>/d<i>V</i> map was taken</h3>
+              <p>In constant-current mode the tip height changes from point to point, so the map mixes the density of states with those height changes. Constant-height maps avoid this but need a flat area, so it helps to say which mode was used.</p>
+            </li>
+            <li>
+              <h3>Transparent image processing</h3>
+              <p>Plane subtraction, line flattening, drift correction and filtering, including Laplace filtering, are all routine. The accepted practice is to apply each step to the whole image rather than part of it, list the steps in the methods, and keep the raw data.</p>
+              <p class="pub-links"><a href="https://doi.org/10.1083/jcb.200406019">What’s in a picture? The temptation of image manipulation (2004)</a></p>
+            </li>
+          </ul></div>
+
+          <p class="section-intro resources-checked">Links checked December 2026.</p>
+        </section>
+      </main>
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div class="footer-id">
+            <p class="footer-name">Ziyi Wang</p>
+            <p>Postdoctoral Research Scientist<br>Department of Chemistry, Columbia University</p>
+          </div>
+          <ul class="footer-links">
+            <li><a href="mailto:zw3203@columbia.edu">zw3203@columbia.edu</a></li>
+            <li><a href="https://scholar.google.com/citations?user=SzSAl_sAAAAJ&amp;hl=en" lang="en">Google Scholar</a></li>
+            <li><a href="https://orcid.org/0000-0003-1049-5038" lang="en">ORCID</a></li>
+            <li><a href="https://www.linkedin.com/in/ziyi-wang-3a9643169" lang="en">LinkedIn</a></li>
+            <li><a href="assets/ziyi-wang-cv.pdf" download>CV (PDF)</a></li>
+          </ul>
+          <p class="footer-meta">© 2026 Ziyi Wang · Updated December 2026 · <a href="#top">Back to top</a></p>
+        </div>
+      </footer>
+    </div>
+    </body>
+</html>

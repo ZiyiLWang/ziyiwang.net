@@ -130,7 +130,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .locale-link { color: var(--ink); text-decoration: none; white-space: nowrap; padding: .38rem .8rem; font-weight: 600; font-size: .91rem; border: 1px solid var(--line); border-radius: .35rem; }
 .locale-link:hover { text-decoration: underline; }
 .masthead nav { display: flex; align-items: center; justify-content: center; flex: 1; gap: clamp(.75rem,1.6vw,1.65rem); }
-.masthead nav a { color: var(--muted); font-size: 1rem; font-weight: 550; text-decoration: none; padding-block: .5rem; }
+.masthead nav a { color: var(--muted); font-size: 1rem; font-weight: 550; text-decoration: none; padding-block: .5rem; white-space: nowrap; }
 .masthead nav a:hover { color: var(--ink); text-decoration: underline; }
 .masthead nav a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: .5em; }
 .nav-tools { margin-left: auto; display: flex; align-items: center; gap: .4rem; }
@@ -194,8 +194,10 @@ h1 + .project-index { margin-top: .85rem; }
 .direction-name { display: block; margin-bottom: .2rem; color: var(--ink); font-weight: 600; }
 /* Chinese blurbs wrap in even halves rather than leaving two or three characters on a line of their own. */
 :lang(zh-Hans) .research-directions li { text-wrap: balance; }
-/* The Research and Methods intros run the full width, ending at the same edge as the grid below them. */
-:is([data-page="research"], [data-page="methods"]) .section-intro { max-width: none; }
+/* The Research, Methods and Resources intros run the full width, ending at the same edge as the grid below them. */
+:is([data-page="research"], [data-page="methods"], [data-page="resources"]) .section-intro { max-width: none; }
+/* Resources: a quiet note under the last list saying when the links were last checked. */
+.section-intro.resources-checked { margin-top: 2.2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--minor); font-size: .9rem; }
 /* Current work: no data yet, so the method drawing sits beside the text. */
 #project-columbia { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(1.5rem, 4vw, 3.5rem); }
 #project-columbia > h3 { grid-column: 1 / -1; }
@@ -407,9 +409,9 @@ h1 + .project-index { margin-top: .85rem; }
 [data-kind="milestone"] { --kind: var(--hot); }
 .news-tag { display: inline-block; margin-right: .4rem; padding: 0 .5rem; border: 1px solid var(--kind, var(--accent)); border-radius: 1rem; color: var(--kind, var(--accent)); font-size: .76rem; font-weight: 650; line-height: 1.5; letter-spacing: .02em; vertical-align: .08em; white-space: nowrap; }
 [data-kind="preprint"] .news-tag, .news-tag[data-kind="preprint"] { border-style: dashed; }
-.news-years { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.1rem; }
-.news-years a { padding: .26rem .7rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); color: var(--muted); font-size: .9rem; font-weight: 550; font-variant-numeric: tabular-nums; text-decoration: none; }
-.news-years a:hover { border-color: var(--accent); color: var(--ink); }
+.news-years, .jump-links { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: 1.1rem; }
+.news-years a, .jump-links a { padding: .26rem .7rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--surface); color: var(--muted); font-size: .9rem; font-weight: 550; font-variant-numeric: tabular-nums; text-decoration: none; }
+.news-years a:hover, .jump-links a:hover { border-color: var(--accent); color: var(--ink); }
 .news-meta { color: var(--minor); font-size: .9rem; }
 .news-meta cite { color: var(--ink); }
 .news-text { max-width: 62ch; margin-top: .45rem; color: var(--muted); }
@@ -450,11 +452,23 @@ h1 + .project-index { margin-top: .85rem; }
 .news-thumb.photo { aspect-ratio: 3 / 2; }
 .news-thumb.logo { padding: 1.5rem 1.4rem; }
 @media (min-width: 44.01rem) { .news-year > h2 { position: sticky; top: 5.6rem; align-self: start; } }
+/* Tablet widths: a 19rem photo beside the text left only a sliver of text column, so the photo or graphic moves under the text (as on phones) and logo thumbnails narrow. */
+@media (min-width: 44.01rem) and (max-width: 72rem) {
+  .news-item.with-thumb { grid-template-columns: var(--date-w) minmax(0, 1fr) 7.5rem; }
+  .news-item.with-thumb:has(.toc, .photo) { grid-template-columns: var(--date-w) minmax(0, 1fr); grid-template-areas: "time meta" ". head" ". text" ". thumb" ". links"; }
+  .news-item.with-thumb:has(.toc, .photo) .news-body { display: contents; }
+  .news-item.with-thumb:has(.toc, .photo) time { grid-area: time; }
+  .news-item.with-thumb:has(.toc, .photo) .news-meta { grid-area: meta; }
+  .news-item.with-thumb:has(.toc, .photo) h3 { grid-area: head; }
+  .news-item.with-thumb:has(.toc, .photo) .news-text { grid-area: text; }
+  .news-item.with-thumb:has(.toc, .photo) .news-links { grid-area: links; }
+  .news-item.with-thumb .news-thumb:is(.toc, .photo) { grid-area: thumb; max-width: 24rem; margin-top: .55rem; }
+}
 
 /* Publications, talks, honors */
 .publications-list,.talks-list,.honors-list,.contact-links { list-style: none; margin: 0; padding: 0; }
 .pub-year { display: grid; grid-template-columns: minmax(8rem,.28fr) minmax(0,1fr); gap: 2rem; margin-top: 2.6rem; border-top: 1px solid var(--line); }
-.pub-year .publication-group { padding-top: 1.2rem; font-size: 1.1rem; letter-spacing: -.015em; }
+.pub-year .publication-group { padding-top: 1.2rem; font-size: 1.1rem; letter-spacing: -.015em; text-wrap: balance; }
 .publications-list li,.talks-list li,.honors-list li { padding: 1.05rem 0; }
 .publications-list li+li,.talks-list li+li,.honors-list li+li { border-top: 1px solid var(--line); }
 .publications-list h3, .talks-list h3 { font-size: 1.13rem; line-height: 1.4; letter-spacing: -.022em; font-weight: 590; }
@@ -465,6 +479,12 @@ h1 + .project-index { margin-top: .85rem; }
 .publications-list .pub-venue { margin-top: .3rem; color: var(--ink); font-size: .98rem; }
 .pub-venue cite { color: var(--accent); font-weight: 650; }
 .pub-role { margin: 0 0 0 .55rem; }
+/* Resources: a short numbered reading order at the top of the starter kit. */
+.start-path-lead { padding-top: 1.2rem; color: var(--muted); font-size: .95rem; }
+.start-path { margin: .55rem 0 0; padding-left: 1.45rem; color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
+.start-path li { padding: .28rem 0 .28rem .2rem; }
+.start-path li::marker { color: var(--accent); font-weight: 650; font-variant-numeric: tabular-nums; }
+.start-path cite { font-style: italic; }
 .publications-list .pub-authors { margin-top: .3rem; font-size: .92rem; line-height: 1.5; }
 .publications-list .pub-links { display: flex; flex-wrap: wrap; gap: .1rem 1.15rem; margin-top: .45rem; font-size: .9rem; }
 .pub-links a { display: inline-block; padding-block: .15rem; font-weight: 600; }
@@ -579,6 +599,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   .news-item[data-kind="milestone"]::before { top: 1.21rem; }
   .pub-year { grid-template-columns: 1fr; gap: 0; margin-top: 1.6rem; }
   .pub-year .publication-group { padding-top: .95rem; }
+  .start-path-lead { padding-top: .55rem; }
   .honors-list li { grid-template-columns: 5.8rem 1fr; gap: .6rem; }
   .footer-inner { grid-template-columns: 1fr; }
   .footer-links { justify-content: flex-start; }
@@ -709,7 +730,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   }
   .masthead { position: static; backdrop-filter: none; }
   .masthead nav, .nav-tools, .section-nav, .project-index, .skip-link, .gallery-picks, .gallery-controls,
-  .pub-filter, .news-years, .image-viewer, .footer-meta a { display: none !important; }
+  .pub-filter, .news-years, .jump-links, .image-viewer, .footer-meta a { display: none !important; }
   .site-footer::before, .introduction::before { display: none; }
   .research-topics article, .publications-list li, .talks-list li, .news-item, .news-featured, .method-grid article { break-inside: avoid; }
   a { text-decoration: none; }

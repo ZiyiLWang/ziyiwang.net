@@ -30,17 +30,31 @@
   </url>
   <url>
     <loc>https://www.ziyiwang.net/methods.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ziyiwang.net/methods.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.ziyiwang.net/zh-methods.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ziyiwang.net/methods.html"/>
   </url>
   <url>
     <loc>https://www.ziyiwang.net/zh-methods.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ziyiwang.net/methods.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.ziyiwang.net/zh-methods.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ziyiwang.net/methods.html"/>
+  </url>
+  <url>
+    <loc>https://www.ziyiwang.net/resources.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ziyiwang.net/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.ziyiwang.net/zh-resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ziyiwang.net/resources.html"/>
+  </url>
+  <url>
+    <loc>https://www.ziyiwang.net/zh-resources.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.ziyiwang.net/resources.html"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.ziyiwang.net/zh-resources.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ziyiwang.net/resources.html"/>
   </url>
   <url>
     <loc>https://www.ziyiwang.net/publications.html</loc>
@@ -86,14 +100,14 @@
   </url>
   <url>
     <loc>https://www.ziyiwang.net/about.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ziyiwang.net/about.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.ziyiwang.net/zh-about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ziyiwang.net/about.html"/>
   </url>
   <url>
     <loc>https://www.ziyiwang.net/zh-about.html</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.ziyiwang.net/about.html"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.ziyiwang.net/zh-about.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.ziyiwang.net/about.html"/>
