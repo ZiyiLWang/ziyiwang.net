@@ -96,7 +96,7 @@ button { font: inherit; cursor: pointer; }
 h1,h2,h3,h4,p { margin: 0; }
 p, li, figcaption { text-wrap: pretty; }
 /* Safari's "pretty" evens out every line of a paragraph; Chinese text should fill each line to the edge instead. */
-:lang(zh-Hans) :is(p, li, figcaption):not(.pub-authors, .pub-venue, .pub-links, .talk-meta, .news-meta) { text-wrap: wrap; }
+:lang(zh-Hans) :is(p, li, figcaption):not(.pub-authors, .pub-venue, .pub-links, .talk-meta) { text-wrap: wrap; }
 a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .22em; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
@@ -499,7 +499,7 @@ sup:is(.co-first, .correspondence, .mentee) { font-size: .8em; line-height: 0; }
 :is(.co-first, .correspondence, .mentee) abbr { text-decoration: none; }
 .talk-tag { display: inline-block; margin-right: .5rem; padding: 0 .5rem; border: 1px solid var(--accent); border-radius: 1rem; color: var(--accent); font-size: .76rem; font-weight: 650; line-height: 1.5; letter-spacing: .02em; vertical-align: .08em; }
 .honors-list { margin-top: 1.45rem; }
-.honors-list li { display: grid; grid-template-columns: 7rem 1fr; gap: 1rem; }
+.honors-list li { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1rem; }
 .honors-list li > span { color: var(--accent); font-weight: 600; }
 
 /* About */
@@ -516,7 +516,9 @@ sup:is(.co-first, .correspondence, .mentee) { font-size: .8em; line-height: 0; }
 .mentee-name { color: var(--ink); font-weight: 560; }
 .mentee-where { color: var(--muted); font-size: .93rem; line-height: 1.4; }
 /* Keeps a name such as Urbana-Champaign on one line, except on the narrowest phones where it would overflow its column. */
-@media (min-width: 23rem) { .nowrap { white-space: nowrap; } }
+@media (min-width: 20rem) { .nowrap { white-space: nowrap; } }
+/* At 320px the mentee columns are too narrow for a long place name to stay whole. */
+@media (max-width: 22rem) { .mentee-where .nowrap { white-space: normal; } }
 @media (max-width: 44rem) { .mentee-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.1rem; } }
 .about-card { padding: 1.35rem; background: var(--surface); border: 1px solid var(--line); border-radius: .6rem; }
 @media (min-width: 52.01rem) { .about-card { position: sticky; top: 6.2rem; } }
@@ -602,7 +604,10 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   .pub-year { grid-template-columns: 1fr; gap: 0; margin-top: 1.6rem; }
   .pub-year .publication-group { padding-top: .95rem; }
   .start-path-lead { padding-top: .55rem; }
-  .honors-list li { grid-template-columns: 5.8rem 1fr; gap: .6rem; }
+  .honors-list li { grid-template-columns: 5.8rem minmax(0, 1fr); gap: .6rem; }
+}
+/* Tablets and phones: the footer link row left the name and title only ~120px, so stack them. */
+@media (max-width: 60rem) {
   .footer-inner { grid-template-columns: 1fr; }
   .footer-links { justify-content: flex-start; }
 }
@@ -637,7 +642,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .portrait { width: clamp(4.65rem, 6.5vw, 6rem); height: auto; border-radius: .6rem; }
 .identity h1 { font: 590 clamp(1.55rem, 2.3vw, 2.25rem)/1.13 var(--display); letter-spacing: -.035em; }
 /* Method names on Research stay whole (a Chinese line could split one, e.g. 扫描探针显微|技术). */
-:lang(zh-Hans) .project-methods a { white-space: nowrap; }
+:lang(zh-Hans) :is(.project-methods, .method-uses) a { white-space: nowrap; }
 .affiliation { color: var(--muted); margin-top: .38rem; font-size: .94rem; line-height: 1.4; text-wrap: wrap; }
 .hero-statement {
   margin-block: clamp(1.65rem, 2.7vw, 2.55rem) 1rem;
@@ -693,7 +698,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .selected-papers p { margin-top: .22rem; color: var(--minor); font-size: .9rem; }
 .selected-papers cite { color: var(--accent); font-weight: 650; }
 .latest-updates { list-style: none; margin: 0; padding: 0; }
-.latest-updates li { display: grid; grid-template-columns: 5.5rem 1fr; gap: .9rem; align-items: baseline; }
+.latest-updates li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .9rem; align-items: baseline; }
 .latest-updates li + li { border-top: 1px solid var(--line); margin-top: .65rem; padding-top: .65rem; }
 .latest-updates time { font-size: .9rem; color: var(--minor); }
 .latest-updates a { text-decoration: none; }
@@ -707,6 +712,8 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   #project-kagome .project-media { grid-template-columns: 1fr 1fr; }
   #project-kagome .fig-device { grid-column: 1 / -1; }
 }
+/* Phones: side-by-side figures left captions only ~140px wide; stack them instead. */
+@media (max-width: 30rem) { #project-kagome .project-media { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 45rem) {
   .introduction { grid-template-columns: 1fr; padding-block: 2rem; gap: 1.65rem; }
   .home-briefs { grid-template-columns: 1fr; gap: 1.65rem; }
