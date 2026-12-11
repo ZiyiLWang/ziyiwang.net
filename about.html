@@ -27,8 +27,8 @@
     <meta name="twitter:card" content="summary_large_image">
     <script>try{var t=localStorage.getItem('ziyi-theme');if(t==='light'){document.documentElement.dataset.theme=t;document.querySelectorAll('link[rel$=icon]').forEach(function(l){l.href=l.href.replace(/(favicon(-32)?|apple-touch-icon)\.(svg|png)/,'$1-light.$3')})}}catch(e){}</script>
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=09686621">
-    <script src="gallery.js?v=c3c50a16" defer></script>
+    <link rel="stylesheet" href="style.css?v=f9c6387c">
+    <script src="gallery.js?v=abe24c6f" defer></script>
   </head>
   <body data-page="about">
     <div class="page" id="top">
@@ -118,5 +118,9 @@
         </div>
       </footer>
     </div>
+    <dialog class="image-viewer" aria-labelledby="viewer-heading">
+      <div class="viewer-bar"><h2 id="viewer-heading">Photo</h2><button type="button" class="close-viewer">Close</button></div>
+      <figure><img class="viewer-image" alt=""><figcaption class="viewer-caption"></figcaption></figure>
+    </dialog>
     </body>
 </html>

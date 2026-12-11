@@ -545,7 +545,11 @@ sup:is(.co-first, .correspondence, .mentee) { font-size: .8em; line-height: 0; }
 html:has(.image-viewer[open]) { overflow: hidden; }
 .viewer-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; gap: 1rem; }
 .viewer-bar h2 { font-size: 1.2rem; font-weight: 600; }
-.viewer-image { width: 100%; height: auto; max-height: 68vh; object-fit: contain; }
+.viewer-image { display: block; width: 100%; height: auto; max-height: 68vh; margin-inline: auto; object-fit: contain; }
+.viewer-drawing { display: block; width: 100%; height: auto; max-height: 68vh; }
+/* Pictures the script makes openable: drawn figures, news pictures, the portrait. */
+[data-zoom] { cursor: zoom-in; }
+[data-zoom]:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Footer */
 .site-footer { position: relative; margin-top: clamp(1.5rem, 4vw, 3rem); border-top: 1px solid var(--line); }

@@ -185,26 +185,94 @@ document.addEventListener('keydown', event => {
 const viewer = document.querySelector('.image-viewer');
 if (viewer && typeof viewer.showModal === 'function') {
   const closeButton = viewer.querySelector('.close-viewer');
+  const heading = viewer.querySelector('#viewer-heading');
   const fullImage = viewer.querySelector('.viewer-image');
   const caption = viewer.querySelector('.viewer-caption');
-  let opener;
+  const headings = chinese ? { figure: '研究图像', news: '新闻图片', photo: '照片' } : { figure: 'Research figure', news: 'News picture', photo: 'Photo' };
+  const enlarge = chinese ? '放大：' : 'Enlarge: ';
+  let opener, drawing;
+
+  // Drawn figures are inline SVG: the viewer shows a copy, with its ids renamed so they stay unique.
+  function copyDrawing(svg) {
+    const copy = svg.cloneNode(true);
+    const renamed = new Map();
+    for (const element of copy.querySelectorAll('[id]')) {
+      renamed.set(element.id, element.id + '-viewer');
+      element.id += '-viewer';
+    }
+    if (renamed.size) for (const element of copy.querySelectorAll('*')) for (const attribute of element.attributes)
+      if (attribute.value.includes('#')) attribute.value = attribute.value.replace(/#([\w.-]+)/g, (match, id) => renamed.has(id) ? '#' + renamed.get(id) : match);
+    copy.removeAttribute('tabindex');
+    copy.removeAttribute('data-zoom');
+    copy.setAttribute('role', 'img');
+    copy.setAttribute('aria-label', svg.dataset.label);
+    copy.classList.add('viewer-drawing');
+    return copy;
+  }
+
+  function open(source, kind, captionNodes, trigger) {
+    heading.textContent = headings[kind];
+    drawing?.remove();
+    drawing = null;
+    if (source instanceof SVGSVGElement) {
+      drawing = copyDrawing(source);
+      fullImage.hidden = true;
+      fullImage.before(drawing);
+    } else {
+      fullImage.hidden = false;
+      fullImage.src = source.currentSrc || source.src;
+      fullImage.alt = source.alt;
+      // Pictures added to the viewer later (news, portrait) are smaller files: show them at most 1.5 times their size, so they stay sharp.
+      // A lazy-loaded picture may not have loaded yet, so fall back to its width attribute.
+      const width = source.naturalWidth || Number(source.getAttribute('width')) || 0;
+      fullImage.style.maxWidth = kind === 'figure' || !width ? '' : Math.round(width * 1.5) + 'px';
+    }
+    caption.replaceChildren(...captionNodes);
+    caption.hidden = !captionNodes.length;
+    opener = trigger;
+    viewer.showModal();
+    closeButton.focus();
+  }
+  const copyOf = node => node ? Array.from(node.childNodes, child => child.cloneNode(true)) : [];
 
   document.querySelectorAll('a.open-plate').forEach(link => {
     link.addEventListener('click', event => {
       if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      opener = link;
-      const image = link.querySelector('img');
-      const originalCaption = link.closest('figure').querySelector('figcaption');
-      fullImage.src = image.currentSrc || image.src;
-      fullImage.alt = image.alt;
-      caption.replaceChildren(...Array.from(originalCaption.childNodes, node => node.cloneNode(true)));
+      const nodes = copyOf(link.closest('figure').querySelector('figcaption'));
       const credit = link.dataset.credit && document.getElementById(link.dataset.credit);
-      if (credit instanceof HTMLTemplateElement) caption.append(credit.content.cloneNode(true));
-      viewer.showModal();
-      closeButton.focus();
+      if (credit instanceof HTMLTemplateElement) nodes.push(credit.content.cloneNode(true));
+      open(link.querySelector('img'), 'figure', nodes, link);
     });
   });
+
+  // Every other picture opens too: drawn figures, news pictures and the portrait. The two logos on News do not.
+  const extras = [
+    ...Array.from(document.querySelectorAll('figure svg.schematic'), element => ({ element, source: element, kind: 'figure' })),
+    ...Array.from(document.querySelectorAll('.news-featured-img, img.news-thumb, span.news-thumb:not(.logo)'), element => ({ element, source: element.matches('img') ? element : element.querySelector('img'), kind: 'news' })),
+    ...Array.from(document.querySelectorAll('img.portrait, img.about-portrait'), element => ({ element, source: element, kind: 'photo' })),
+  ];
+  for (const { element, source, kind } of extras) {
+    if (!source) continue;
+    const label = source.getAttribute('aria-label') || source.alt || '';
+    if (source instanceof SVGSVGElement) source.dataset.label = label;
+    element.dataset.zoom = '';
+    element.tabIndex = 0;
+    element.setAttribute('role', 'button');
+    element.setAttribute('aria-haspopup', 'dialog');
+    element.setAttribute('aria-label', enlarge + label);
+    const captionNodes = () => {
+      if (kind === 'figure') return copyOf(element.closest('figure').querySelector('figcaption'));
+      if (kind === 'news') return copyOf(element.closest('.news-item, .news-featured')?.querySelector('h3, h2'));
+      return [];
+    };
+    element.addEventListener('click', () => open(source, kind, captionNodes(), element));
+    element.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      event.preventDefault();
+      open(source, kind, captionNodes(), element);
+    });
+  }
 
   closeButton.addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', event => {
@@ -214,7 +282,10 @@ if (viewer && typeof viewer.showModal === 'function') {
         event.clientY < rect.top || event.clientY > rect.bottom) viewer.close();
   });
   viewer.addEventListener('close', () => {
+    if (viewer.open) return; // reopened before this event arrived
     fullImage.removeAttribute('src');
+    drawing?.remove();
+    drawing = null;
     opener?.focus({preventScroll: true});
   });
 }
