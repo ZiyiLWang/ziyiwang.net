@@ -555,12 +555,18 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .site-footer { position: relative; margin-top: clamp(1.5rem, 4vw, 3rem); border-top: 1px solid var(--line); }
 .footer-inner { position: relative; }
 /* A faint kagome lattice, the signature of the site, fades in towards the right. */
-.site-footer::before, .introduction::before {
+.site-footer::before, .introduction::before, main:not(.profile-home)::before {
   content: ""; position: absolute; pointer-events: none;
   -webkit-mask: url("assets/kagome-lattice.svg") 0 0 / 32px auto repeat;
   mask: url("assets/kagome-lattice.svg") 0 0 / 32px auto repeat;
 }
 .site-footer::before { inset: 0; background: linear-gradient(90deg, transparent 40%, color-mix(in srgb, var(--accent) 16%, transparent)); }
+/* Every other page gets the same glow as the home page, behind its title and introduction. */
+main:not(.profile-home) { position: relative; isolation: isolate; }
+main:not(.profile-home)::before {
+  z-index: -1; inset: 0 0 auto; height: clamp(24rem, 48vw, 38rem);
+  background: radial-gradient(ellipse 60% 85% at 8% 30%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 72%);
+}
 .profile-home + .site-footer { margin-top: 0; }
 .footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.1rem 2.5rem; align-items: start; padding-block: 1.9rem 2.3rem; }
 .footer-name { color: var(--ink); font-family: var(--display); font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em; }
@@ -761,7 +767,7 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   .masthead { position: static; backdrop-filter: none; }
   .masthead nav, .nav-tools, .section-nav, .project-index, .skip-link, .gallery-picks, .gallery-controls,
   .pub-filter, .news-years, .jump-links, .image-viewer, .meta-items > span:last-child { display: none !important; }
-  .site-footer::before, .introduction::before { display: none; }
+  .site-footer::before, .introduction::before, main:not(.profile-home)::before { display: none; }
   .research-topics article, .publications-list li, .talks-list li, .news-item, .news-featured, .method-grid article { break-inside: avoid; }
   a { text-decoration: none; }
 }
