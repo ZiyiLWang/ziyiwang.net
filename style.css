@@ -515,6 +515,7 @@ sup:is(.co-first, .correspondence, .mentee) { font-size: .8em; line-height: 0; }
 .about-body > p:first-child { margin-top: 0; }
 .about-body .honors-list { margin-top: .4rem; }
 .about-body .honors-list li { padding-block: .7rem; }
+.edu-thesis { display: block; margin-top: .3rem; color: var(--muted); font-size: .95rem; line-height: 1.5; }
 /* Mentees: name over the university of their Ph.D. program, in as many columns as fit. */
 .mentee-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); column-gap: 1.6rem; margin: .5rem 0 0; padding: 0; list-style: none; }
 .mentee-list li { display: flex; flex-direction: column; gap: .05rem; padding-block: .6rem; border-top: 1px solid var(--line); }
