@@ -561,12 +561,14 @@ html:has(.image-viewer[open]) { overflow: hidden; }
   mask: url("assets/kagome-lattice.svg") 0 0 / 32px auto repeat;
 }
 .site-footer::before { inset: 0; background: linear-gradient(90deg, transparent 40%, color-mix(in srgb, var(--accent) 16%, transparent)); }
-/* Every other page gets the same glow as the home page, behind its title and introduction. */
+/* The glow behind the top of the home page, repeated on every other page. All pages share one box,
+   spanning the window and sized to the home introduction, so the lattice and glow line up from page to page. */
 main:not(.profile-home) { position: relative; isolation: isolate; }
-main:not(.profile-home)::before {
-  z-index: -1; inset: 0 0 auto; height: clamp(24rem, 48vw, 38rem);
+.introduction::before, main:not(.profile-home)::before {
+  z-index: -1; inset: 0 calc(50% - 50vw) auto; height: clamp(32rem, calc(26.2vw + 17.3rem), 44.25rem);
   background: radial-gradient(ellipse 60% 85% at 8% 30%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 72%);
 }
+@media (max-width: 45rem) { .introduction::before, main:not(.profile-home)::before { height: 56rem; } }
 .profile-home + .site-footer { margin-top: 0; }
 .footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.1rem 2.5rem; align-items: start; padding-block: 1.9rem 2.3rem; }
 .footer-name { color: var(--ink); font-family: var(--display); font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em; }
@@ -651,10 +653,6 @@ main:not(.profile-home)::before {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
   gap: clamp(2.5rem, 5.2vw, 5rem); align-items: center;
   padding-block: clamp(2.75rem, 5.1vw, 5.25rem);
-}
-.introduction::before {
-  z-index: -1; inset: 0 calc(50% - 50vw);
-  background: radial-gradient(ellipse 60% 85% at 8% 30%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 72%);
 }
 .greeting { min-width: 0; }
 .identity { display: flex; align-items: center; gap: 1.1rem; }
