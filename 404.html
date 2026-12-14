@@ -6,6 +6,21 @@
     <meta name="robots" content="noindex">
     <meta name="color-scheme" content="dark light">
     <title>Page not found · Ziyi Wang</title>
+<script>
+// Addresses that differ only in capitals, or that the previous site used (/home, /cv, /contact), go to the matching page.
+(function () {
+  var pages = ['research', 'methods', 'publications', 'talks', 'news', 'resources', 'about'];
+  var aliases = { '': '', home: '', index: '', cv: 'about', contact: 'about', publication: 'publications', talk: 'talks', resource: 'resources' };
+  var path = location.pathname.toLowerCase().replace(/\/+$/, '').replace(/\.html?$/, '');
+  var slug = path.split('/').pop();
+  var zh = /^zh(-|$)/.test(slug);
+  slug = slug.replace(/^zh-?/, '');
+  var name = slug in aliases ? aliases[slug] : (pages.indexOf(slug) >= 0 ? slug : null);
+  if (name === null) return;
+  var target = zh ? '/zh' + (name ? '-' + name : '') + '.html' : (name ? '/' + name + '.html' : '/');
+  if (target !== location.pathname) location.replace(target + location.search + location.hash);
+})();
+</script>
     <link rel="icon" href="/favicon.svg?v=0be8bc51" type="image/svg+xml">
     <link rel="stylesheet" href="/style.css?v=498a657b">
     <script>try{var t=localStorage.getItem('ziyi-theme');if(t==='light'){document.documentElement.dataset.theme=t;document.querySelectorAll('link[rel$=icon]').forEach(function(l){l.href=l.href.replace(/(favicon(-32)?|apple-touch-icon)\.(svg|png)/,'$1-light.$3')})}}catch(e){}</script>
