@@ -569,6 +569,10 @@ main:not(.profile-home) { position: relative; isolation: isolate; }
   background: radial-gradient(ellipse 60% 85% at 8% 30%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 72%);
 }
 @media (max-width: 45rem) { .introduction::before, main:not(.profile-home)::before { height: 56rem; } }
+/* The electron wave on that lattice (electron-wave.js) lies behind the whole page content, from the same corner. */
+.profile-home { position: relative; isolation: isolate; }
+.electron-layer { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); overflow: hidden; pointer-events: none; }
+.electron-layer canvas { position: absolute; top: 0; left: 0; display: block; }
 .profile-home + .site-footer { margin-top: 0; }
 .footer-inner { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.1rem 2.5rem; align-items: start; padding-block: 1.9rem 2.3rem; }
 .footer-name { color: var(--ink); font-family: var(--display); font-size: 1.05rem; font-weight: 600; letter-spacing: -.015em; }
@@ -765,7 +769,7 @@ main:not(.profile-home) { position: relative; isolation: isolate; }
   .masthead { position: static; backdrop-filter: none; }
   .masthead nav, .nav-tools, .section-nav, .project-index, .skip-link, .gallery-picks, .gallery-controls,
   .pub-filter, .news-years, .jump-links, .image-viewer, .meta-items > span:last-child { display: none !important; }
-  .site-footer::before, .introduction::before, main:not(.profile-home)::before { display: none; }
+  .site-footer::before, .introduction::before, main:not(.profile-home)::before, .electron-layer { display: none; }
   .research-topics article, .publications-list li, .talks-list li, .news-item, .news-featured, .method-grid article { break-inside: avoid; }
   a { text-decoration: none; }
 }
