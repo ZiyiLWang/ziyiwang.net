@@ -2,15 +2,18 @@
    Copper's surface electrons behave as a two-dimensional electron gas (effective mass 0.38, band edge -0.45 eV).
    Each atom scatters them as a "black dot": it absorbs the part of the wave that hits it. The picture is the local
    density of states at the chosen bias, with the scattering between all the atoms solved together.
+   Two shortcuts keep it quick for any number of atoms, and both are exact: a regular ring is worked out in one
+   wedge and repeated around the circle, and moving or adding one atom only redoes that atom's share of the picture.
    Lengths are in ångström and energies in eV. */
 (() => {
   const figure = document.querySelector('.corral');
   if (!figure) return;
   const canvas = figure.querySelector('canvas'), ctx = canvas.getContext('2d');
-  const slider = figure.querySelector('input[type="range"]'), readout = figure.querySelector('output'), count = figure.querySelector('.corral-count');
+  const slider = figure.querySelector('.corral-bias input'), readout = figure.querySelector('.corral-bias output');
+  const number = figure.querySelector('.corral-atoms input'), count = figure.querySelector('.corral-atoms output');
   const words = figure.dataset;
 
-  const RING = 71.3, RING_ATOMS = 48, MOST = 60;
+  const RING = 71.3, RING_ATOMS = 48, MOST = 120;
   const EDGE = -0.45, MASS = 0.38, UNIT = 0.262468;     // UNIT = 2·(electron mass)/ħ², in 1/(eV·Å²)
   const wavenumber = (bias) => Math.sqrt(UNIT * MASS * (bias - EDGE));
 
@@ -30,11 +33,19 @@
   const entry = (kr) => Math.min(TABLE - 1, Math.max(20, Math.round(kr / FINE)));
 
   let atoms = [], history = [], k = wavenumber(0);
-  let W = 0, H = 0, scale = 1, cell = 5, gw = 0, gh = 0, small = null, sctx = null, picture = null;
+  let regular = 0;                                      // number of atoms while they form an untouched ring, otherwise 0
+  let map = null, rest = null, pending = null;          // the picture; the picture without the atom being dragged
+  let W = 0, H = 0, scale = 1, fine = 5, cell = 5, gw = 0, gh = 0, version = 0, small = null, sctx = null, picture = null;
 
-  // The wave each atom sends over the grid; kept with the atom, so moving one atom only redoes that one.
-  function spread(a) {
-    a.re = new Float32Array(gw * gh); a.im = new Float32Array(gw * gh);
+  function grid(size) {
+    cell = size; gw = Math.ceil(W / cell); gh = Math.ceil(H / cell); version++; map = rest = pending = null;
+    small = document.createElement('canvas'); small.width = gw; small.height = gh;
+    sctx = small.getContext('2d'); picture = sctx.createImageData(gw, gh);
+  }
+  // The wave each atom sends over the grid. It is kept with the atom until the atom, the bias or the grid changes.
+  function wave(a) {
+    if (a.version === version) return;
+    a.version = version; a.re = new Float32Array(gw * gh); a.im = new Float32Array(gw * gh);
     for (let gy = 0, g = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++, g++) {
       const i = entry(k * Math.hypot(((gx + 0.5) * cell - W / 2) / scale - a.x, ((gy + 0.5) * cell - H / 2) / scale - a.y));
       a.re[g] = jn[i]; a.im[g] = yn[i];
@@ -71,9 +82,10 @@
     return (i, j) => (i * 2 * n + n + j) * 2 >= 0 ? [m[(i * 2 * n + n + j) * 2], m[(i * 2 * n + n + j) * 2 + 1]] : null;
   }
   // Density of states relative to bare copper: 1 + ¼ Im Σ H_i T_ij H_j. T is symmetric, so pairs are doubled.
-  function densityMap() {
+  function anyMap() {
     const map = new Float32Array(gw * gh).fill(1), n = atoms.length;
     if (!n) return map;
+    atoms.forEach(wave);
     const T = scattering(atoms, k);
     for (let i = 0; i < n; i++) for (let j = i; j < n; j++) {
       const f = (i === j ? 1 : 2) / 4, t = T(i, j), tr = t[0] * f, ti = t[1] * f;
@@ -82,6 +94,54 @@
     }
     return map;
   }
+  // The part of the picture that atom a adds to the others: ¼ Im (Σ H_i T_ia)² / T_aa.
+  function share(a) {
+    atoms.forEach(wave);
+    const T = scattering(atoms, k), n = gw * gh, at = atoms.indexOf(a), re = new Float32Array(n), im = new Float32Array(n);
+    atoms.forEach((b, i) => {
+      const [tr, ti] = T(i, at), br = b.re, bi = b.im;
+      for (let g = 0; g < n; g++) { re[g] += br[g] * tr - bi[g] * ti; im[g] += br[g] * ti + bi[g] * tr; }
+    });
+    const [x, y] = T(at, at), d = 4 * (x * x + y * y);
+    for (let g = 0; g < n; g++) re[g] = (2 * re[g] * im[g] * x - (re[g] * re[g] - im[g] * im[g]) * y) / d;
+    return re;
+  }
+  const combine = (a, b, sign) => a.map((v, g) => v + sign * b[g]);
+  // A ring of n evenly spaced atoms looks the same in every wedge of half a spacing, up to a mirror image.
+  function ringMap(n) {
+    const turn = 2 * Math.PI / n, half = turn / 2, tr = new Float64Array(n), ti = new Float64Array(n);
+    for (let m = 0; m < n; m++) {                       // T depends only on how many places apart two atoms are
+      let a = 0, b = 1 / 2;
+      for (let d = 1; d < n; d++) { const e = entry(k * 2 * RING * Math.sin(d * half)), c = Math.cos(turn * m * d); a -= yn[e] / 4 * c; b += jn[e] / 4 * c; }
+      const s = n * (a * a + b * b);
+      for (let d = 0; d < n; d++) { const c = Math.cos(turn * m * d); tr[d] += a / s * c; ti[d] -= b / s * c; }
+    }
+    const hr = new Float64Array(2 * n), hi = new Float64Array(2 * n);
+    const value = (r, angle) => {
+      for (let i = 0; i < n; i++) { const e = entry(k * Math.sqrt(Math.max(0, r * r + RING * RING - 2 * r * RING * Math.cos(angle - i * turn)))); hr[i] = hr[i + n] = jn[e]; hi[i] = hi[i + n] = yn[e]; }
+      let sum = 0;
+      for (let d = 0; 2 * d <= n; d++) {
+        let a = 0, b = 0;
+        for (let i = 0; i < n; i++) { a += hr[i] * hr[i + d] - hi[i] * hi[i + d]; b += hr[i] * hi[i + d] + hi[i] * hr[i + d]; }
+        sum += (a * ti[d] + b * tr[d]) * (d === 0 || 2 * d === n ? 1 : 2);
+      }
+      return 1 + sum / 4;
+    };
+    const step = cell / scale, far = Math.hypot(W, H) / 2 / scale + step, dr = 0.5 * step;
+    const nr = Math.ceil(far / dr) + 2, na = Math.max(3, Math.ceil(half * far / step) + 1), da = half / (na - 1), wedge = new Float32Array(nr * na);
+    for (let i = 0, q = 0; i < nr; i++) for (let j = 0; j < na; j++, q++) wedge[q] = value(i * dr, j * da);
+    const out = new Float32Array(gw * gh);
+    for (let gy = 0, g = 0; gy < gh; gy++) for (let gx = 0; gx < gw; gx++, g++) {
+      const x = ((gx + 0.5) * cell - W / 2) / scale, y = ((gy + 0.5) * cell - H / 2) / scale, r = Math.hypot(x, y);
+      let a = Math.abs(Math.atan2(y, x)) % turn;
+      if (a > half) a = turn - a;
+      if (Math.hypot(r - RING, a * RING) < 3 * step) { out[g] = value(r, a); continue; }   // steep next to an atom
+      const u = r / dr, v = a / da, i = Math.floor(u), j = Math.min(na - 2, Math.floor(v)), f = u - i, h = v - j, q = i * na + j;
+      out[g] = (wedge[q] * (1 - h) + wedge[q + 1] * h) * (1 - f) + (wedge[q + na] * (1 - h) + wedge[q + na + 1] * h) * f;
+    }
+    return out;
+  }
+  const current = () => map || (map = regular ? ringMap(regular) : anyMap());
   figure.densityAt = (x, y, bias, list = atoms) => {     // for checking the physics from the console
     const at = wavenumber(bias), T = scattering(list, at), h = list.map((a) => entry(at * Math.hypot(a.x - x, a.y - y)));
     let sum = 0;
@@ -101,8 +161,9 @@
   };
 
   function draw() {
-    const map = densityMap(), p = picture.data;
-    for (let g = 0, i = 0; g < map.length; g++, i += 4) { const c = shade(map[g]); p[i] = c[0]; p[i + 1] = c[1]; p[i + 2] = c[2]; p[i + 3] = 255; }
+    if (pending) { map = combine(rest, share(pending), 1); pending = null; }
+    const map0 = current(), p = picture.data;
+    for (let g = 0, i = 0; g < map0.length; g++, i += 4) { const c = shade(map0[g]); p[i] = c[0]; p[i + 1] = c[1]; p[i + 2] = c[2]; p[i + 3] = 255; }
     sctx.putImageData(picture, 0, 0);
     ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(small, 0, 0, gw * cell, gh * cell);
@@ -113,7 +174,6 @@
       ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
     }
     labels();
-    count.textContent = words.atoms.replace('#', atoms.length);
   }
   function labels() {
     const font = getComputedStyle(figure).fontFamily, text = (t, x, y, align) => {
@@ -143,17 +203,15 @@
     const box = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
     if (!box.width || (Math.abs(box.width - W) < 1 && Math.abs(box.height - H) < 1)) return;
     if (!jn) { jn = new Float32Array(TABLE); yn = new Float32Array(TABLE); for (let i = 1; i < TABLE; i++) { jn[i] = J0(i * FINE); yn[i] = Y0(i * FINE); } }
-    W = box.width; H = box.height; scale = 0.74 * Math.min(W, H) / (2 * RING); cell = W > 520 ? 5 : 4;
+    W = box.width; H = box.height; scale = 0.74 * Math.min(W, H) / (2 * RING); fine = W > 520 ? 5 : 4;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    gw = Math.ceil(W / cell); gh = Math.ceil(H / cell);
-    small = document.createElement('canvas'); small.width = gw; small.height = gh;
-    sctx = small.getContext('2d'); picture = sctx.createImageData(gw, gh);
-    atoms.forEach(spread); redraw();
+    grid(fine); redraw();
   }
 
-  const ring = () => Array.from({ length: RING_ATOMS }, (_, i) => ({ x: RING * Math.cos(2 * Math.PI * i / RING_ATOMS), y: RING * Math.sin(2 * Math.PI * i / RING_ATOMS) }));
-  const remember = () => { history.push(atoms.map(({ x, y }) => ({ x, y }))); if (history.length > 60) history.shift(); undo.disabled = false; };
-  const put = (list) => { atoms = list; if (gw) { atoms.forEach(spread); redraw(); } };
+  const ring = (n) => Array.from({ length: n }, (_, i) => ({ x: RING * Math.cos(2 * Math.PI * i / n), y: RING * Math.sin(2 * Math.PI * i / n) }));
+  const remember = () => { history.push({ list: atoms.map(({ x, y }) => ({ x, y })), regular }); if (history.length > 60) history.shift(); undo.disabled = false; };
+  const tell = () => { number.value = atoms.length; count.textContent = atoms.length; number.setAttribute('aria-valuetext', words.atoms.replace('#', atoms.length)); };
+  const put = (list, isRing) => { atoms = list; regular = isRing; map = rest = pending = null; tell(); if (gw) redraw(); };
   const place = (e) => { const b = canvas.getBoundingClientRect(); return { x: (e.clientX - b.left - W / 2) / scale, y: (e.clientY - b.top - H / 2) / scale }; };
   const under = (p, reach) => { let best = null, d = reach; for (const a of atoms) { const e = Math.hypot(a.x - p.x, a.y - p.y); if (e < d) { d = e; best = a; } } return best; };
   const reachOf = (e) => (e.pointerType === 'touch' ? 20 : 11) / scale;
@@ -162,16 +220,29 @@
   figure.addEventListener('click', (e) => {
     const b = e.target.closest('button[data-do]');
     if (!b) return;
-    if (b.dataset.do === 'undo') { if (history.length) put(history.pop()); undo.disabled = !history.length; return; }
-    remember(); put(b.dataset.do === 'ring' ? ring() : []);
+    if (b.dataset.do === 'undo') { if (history.length) { const h = history.pop(); put(h.list, h.regular); } undo.disabled = !history.length; return; }
+    const n = b.dataset.do === 'ring' ? RING_ATOMS : 0;
+    remember(); put(ring(n), n);
   });
+  let resting = 0, counting = false;
   slider.addEventListener('input', () => {
     const mv = Number(slider.value);
     k = wavenumber(mv / 1000);
     readout.textContent = `${mv > 0 ? '+' : mv < 0 ? '−' : ''}${Math.abs(mv)} mV`;
     slider.setAttribute('aria-valuetext', readout.textContent);
-    atoms.forEach(spread); redraw();
+    if (!gw) return;
+    // Rings follow the slider at full detail; a free arrangement is drawn coarser until the slider rests.
+    const rough = !regular && atoms.length > 24;
+    grid(rough ? 2 * fine : fine); redraw();
+    clearTimeout(resting);
+    if (rough) resting = setTimeout(() => { grid(fine); redraw(); }, 180);
   });
+  number.addEventListener('input', () => {
+    if (!counting) { counting = true; remember(); }     // one Undo step for the whole drag
+    const n = Number(number.value);
+    put(ring(n), n);
+  });
+  number.addEventListener('change', () => { counting = false; });
 
   let held = null, dragged = false;
   canvas.addEventListener('pointerdown', (e) => {
@@ -183,11 +254,12 @@
     const p = place(e);
     if (!held) { canvas.classList.toggle('over-atom', !!under(p, reachOf(e))); return; }
     if (!dragged) { if (Math.hypot(p.x - held.x, p.y - held.y) * scale < 3) return; remember(); dragged = true; }
+    if (!rest) { current(); rest = combine(map, share(held), -1); regular = 0; }
     const limit = (v, half) => Math.max(-half, Math.min(half, v));
     held.x = limit(p.x, W / 2 / scale - 3); held.y = limit(p.y, H / 2 / scale - 3);
-    spread(held); redraw();
+    held.version = -1; pending = held; redraw();
   });
-  const release = () => { held = null; canvas.classList.remove('holding'); };
+  const release = () => { if (pending) draw(); held = rest = null; canvas.classList.remove('holding'); };
   canvas.addEventListener('pointerup', release);
   canvas.addEventListener('pointercancel', release);
   canvas.addEventListener('touchstart', (e) => { if (held) e.preventDefault(); }, { passive: false });
@@ -195,12 +267,14 @@
     if (dragged) { dragged = false; return; }
     const p = place(e);
     if (under(p, 11 / scale) || atoms.length >= MOST) return;
-    remember(); const a = { x: p.x, y: p.y }; spread(a); atoms.push(a); redraw();
+    remember(); current();
+    const a = { x: p.x, y: p.y };
+    atoms.push(a); regular = 0; map = combine(map, share(a), 1); tell(); redraw();
   });
 
   undo.disabled = true;
   figure.querySelector('.corral-controls').hidden = false;
-  atoms = ring();
+  put(ring(RING_ATOMS), RING_ATOMS);
   // Nothing is calculated until the picture is close to the screen.
   const start = () => { size(); new ResizeObserver(size).observe(canvas); };
   if ('IntersectionObserver' in window) {

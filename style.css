@@ -504,11 +504,12 @@ h1 + .project-index { margin-top: .85rem; }
 .corral-buttons button { min-height: 2.45rem; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); color: var(--ink); font-size: .92rem; font-weight: 600; }
 .corral-buttons button:hover:not(:disabled) { border-color: var(--accent); }
 .corral-buttons button:disabled { opacity: .45; cursor: default; }
-.corral-bias { display: flex; align-items: center; gap: .7rem; color: var(--muted); font-size: .95rem; white-space: nowrap; }
-.corral-bias input { width: clamp(8rem, 18vw, 14rem); height: 2.45rem; accent-color: var(--accent); }
-.corral-bias output { min-width: 5.2em; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
-.corral-count { margin-left: auto; color: var(--minor); font-size: .92rem; font-variant-numeric: tabular-nums; }
-@media (max-width: 45rem) { .corral-count { margin-left: 0; } }
+.corral-controls label { display: flex; align-items: center; gap: .7rem; color: var(--muted); font-size: .95rem; white-space: nowrap; }
+.corral-controls input { width: clamp(8rem, 14vw, 11rem); height: 2.45rem; accent-color: var(--accent); }
+.corral-controls output { min-width: 1.8em; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.corral-controls .corral-bias output { min-width: 5.2em; }
+/* Stacked on phones, the two sliders start at the same place. */
+@media (max-width: 45rem) { .corral-controls label span { min-width: 3.4rem; } }
 .corral figcaption { margin-top: .75rem; color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
 .corral figcaption .corral-model { margin-top: .45rem; color: var(--minor); font-size: .93rem; }
 .start-path-lead { padding-top: 1.2rem; color: var(--muted); font-size: .95rem; }

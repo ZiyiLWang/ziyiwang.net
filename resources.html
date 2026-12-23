@@ -27,10 +27,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <script>try{var t=localStorage.getItem('ziyi-theme');if(t==='light'){document.documentElement.dataset.theme=t;document.querySelectorAll('link[rel$=icon]').forEach(function(l){l.href=l.href.replace(/(favicon(-32)?|apple-touch-icon)\.(svg|png)/,'$1-light.$3')})}}catch(e){}</script>
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=633d3a0d">
+    <link rel="stylesheet" href="style.css?v=f5bcf2e2">
     <script src="gallery.js?v=abe24c6f" defer></script>
     <script src="electron-wave.js?v=a67bb98c" defer></script>
-    <script src="corral.js?v=831a4558" defer></script>
+    <script src="corral.js?v=27413e68" defer></script>
   </head>
   <body data-page="resources">
     <div class="page" id="top">
@@ -140,16 +140,16 @@
 
           <div class="pub-year" id="corral"><h2 class="publication-group">A quantum corral to build</h2>
           <figure class="corral" data-atoms="# atoms" data-low="low" data-high="high">
-            <canvas role="img" aria-label="Simulated map of the electron density around iron atoms on copper: a ring of 48 atoms with circular standing waves inside it."></canvas>
+            <canvas role="img" aria-label="Simulated map of the electron density around iron atoms on copper: a ring of atoms, 48 to begin with, with circular standing waves inside it."></canvas>
             <noscript><p>This picture needs JavaScript.</p></noscript>
             <div class="corral-controls" hidden>
               <div class="corral-buttons"><button type="button" data-do="ring"><span class="nowrap">48-atom</span> ring</button><button type="button" data-do="clear">Clear</button><button type="button" data-do="undo">Undo</button></div>
+              <label class="corral-atoms"><span>Atoms</span><input type="range" min="0" max="96" step="1" value="48" aria-valuetext="48 atoms"><output>48</output></label>
               <label class="corral-bias"><span>Bias <i>V</i></span><input type="range" min="-400" max="400" step="10" value="0" aria-valuetext="0 mV"><output>0 mV</output></label>
-              <span class="corral-count" aria-live="polite"></span>
             </div>
             <figcaption>
-              <p>The 1993 corral, simulated in your browser: 48&nbsp;iron atoms in a ring on copper, with the standing waves of the electrons on its surface. Drag an atom to move it, or click an empty spot to add one. The bias sets the energy of the electrons, so it also sets how far apart the ripples&nbsp;are.</p>
-              <p class="corral-model">A simple model: free surface electrons (effective mass 0.38, band edge −0.45&nbsp;eV) scattered by atoms that also absorb part of each wave, as in <a href="https://doi.org/10.1038/369464a0">Heller et&nbsp;al. (1994)</a>. The ring has the published radius, 7.13&nbsp;nm. The effects of the tip and of temperature are left&nbsp;out.</p>
+              <p>The 1993 corral, simulated in your browser: 48&nbsp;iron atoms in a ring on copper, with the standing waves of the electrons on its surface. Slide to change the number of atoms: with fewer, the electrons leak out between them; with more, the waves inside grow stronger. Drag an atom to move it, or click an empty spot to add one. The bias sets the energy of the electrons, so it also sets how far apart the ripples&nbsp;are.</p>
+              <p class="corral-model">A simple model: free surface electrons (effective mass 0.38, band edge −0.45&nbsp;eV) scattered by atoms that also absorb part of each wave, as in <a href="https://doi.org/10.1038/369464a0">Heller et&nbsp;al. (1994)</a>. The ring has the published radius, 7.13&nbsp;nm. The effects of the tip and of temperature are left out. In experiments, rings of this size have been built with 12 to 96 CO&nbsp;molecules (<a href="https://arxiv.org/abs/2304.06571">Weiss et&nbsp;al., 2023</a>).</p>
             </figcaption>
           </figure></div>
 

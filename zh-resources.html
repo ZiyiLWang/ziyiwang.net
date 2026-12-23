@@ -26,10 +26,10 @@
     <meta property="og:locale" content="zh_CN">
     <meta name="twitter:card" content="summary_large_image">
     <script>try{var t=localStorage.getItem('ziyi-theme');if(t==='light'){document.documentElement.dataset.theme=t;document.querySelectorAll('link[rel$=icon]').forEach(function(l){l.href=l.href.replace(/(favicon(-32)?|apple-touch-icon)\.(svg|png)/,'$1-light.$3')})}}catch(e){}</script>
-    <link rel="stylesheet" href="style.css?v=633d3a0d">
+    <link rel="stylesheet" href="style.css?v=f5bcf2e2">
     <script src="gallery.js?v=abe24c6f" defer></script>
     <script src="electron-wave.js?v=a67bb98c" defer></script>
-    <script src="corral.js?v=831a4558" defer></script>
+    <script src="corral.js?v=27413e68" defer></script>
   </head>
   <body data-page="resources">
     <div class="page" id="top">
@@ -139,16 +139,16 @@
 
           <div class="pub-year" id="corral"><h2 class="publication-group">搭一个量子围栏</h2>
           <figure class="corral" data-atoms="# 个原子" data-low="低" data-high="高">
-            <canvas role="img" aria-label="铜表面铁原子周围电子态密度的模拟图：48 个原子围成一圈，圈内有环形驻波。"></canvas>
+            <canvas role="img" aria-label="铜表面铁原子周围电子态密度的模拟图：原子围成一圈（初始为 48 个），圈内有环形驻波。"></canvas>
             <noscript><p>此图需要启用 JavaScript。</p></noscript>
             <div class="corral-controls" hidden>
               <div class="corral-buttons"><button type="button" data-do="ring">48 原子圆环</button><button type="button" data-do="clear">清空</button><button type="button" data-do="undo">撤销</button></div>
+              <label class="corral-atoms"><span>原子数</span><input type="range" min="0" max="96" step="1" value="48" aria-valuetext="48 个原子"><output>48</output></label>
               <label class="corral-bias"><span>偏压 <i>V</i></span><input type="range" min="-400" max="400" step="10" value="0" aria-valuetext="0 mV"><output>0 mV</output></label>
-              <span class="corral-count" aria-live="polite"></span>
             </div>
             <figcaption>
-              <p>在浏览器里模拟 1993 年的量子围栏：48&nbsp;个铁原子在铜表面围成一圈，圈内是表面电子形成的驻波。拖动原子可以移动它，点击空白处可以再加一个。偏压决定电子的能量，也就决定了波纹的<span class="nowrap">间距。</span></p>
-              <p class="corral-model">这是一个简化模型：自由的表面电子（有效质量 0.38，带底 −0.45&nbsp;eV）被原子散射，同时有一部分被原子吸收，做法参考 <a href="https://doi.org/10.1038/369464a0" lang="en" translate="no">Heller et&nbsp;al. (1994)</a>。圆环半径取论文中的 7.13&nbsp;nm，没有计入针尖和温度的<span class="nowrap">影响。</span></p>
+              <p>在浏览器里模拟 1993 年的量子围栏：48&nbsp;个铁原子在铜表面围成一圈，圈内是表面电子形成的驻波。滑动可以改变原子数：原子少，电子容易从间隙漏出；原子多，圈内的驻波更强。拖动原子可以移动它，点击空白处可以再加一个。偏压决定电子的能量，也就决定了波纹的<span class="nowrap">间距。</span></p>
+              <p class="corral-model">这是一个简化模型：自由的表面电子（有效质量 0.38，带底 −0.45&nbsp;eV）被原子散射，同时有一部分被原子吸收，做法参考 <a href="https://doi.org/10.1038/369464a0" lang="en" translate="no">Heller et&nbsp;al. (1994)</a>。圆环半径取论文中的 7.13&nbsp;nm，没有计入针尖和温度的影响。同样大小的围栏，实验中已用 12 至 96 个 CO 分子搭建过（<a href="https://arxiv.org/abs/2304.06571" lang="en" translate="no">Weiss et&nbsp;al., 2023</a>）。</p>
             </figcaption>
           </figure></div>
 
