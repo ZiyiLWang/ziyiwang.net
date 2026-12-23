@@ -27,9 +27,10 @@
     <meta name="twitter:card" content="summary_large_image">
     <script>try{var t=localStorage.getItem('ziyi-theme');if(t==='light'){document.documentElement.dataset.theme=t;document.querySelectorAll('link[rel$=icon]').forEach(function(l){l.href=l.href.replace(/(favicon(-32)?|apple-touch-icon)\.(svg|png)/,'$1-light.$3')})}}catch(e){}</script>
     <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=95bd6cbc">
+    <link rel="stylesheet" href="style.css?v=633d3a0d">
     <script src="gallery.js?v=abe24c6f" defer></script>
     <script src="electron-wave.js?v=a67bb98c" defer></script>
+    <script src="corral.js?v=831a4558" defer></script>
   </head>
   <body data-page="resources">
     <div class="page" id="top">
@@ -50,7 +51,7 @@
         <section class="content-section" id="stm-starter-kit" aria-labelledby="resources-title">
           <h1 id="resources-title">STM starter kit</h1>
           <p class="section-intro">Notes and readings I&nbsp;have found useful in scanning tunneling microscopy, gathered here for anyone new to the technique: a few basics, books, papers and software for going further, and some practices for presenting STM data. For how I&nbsp;use these methods in my own work, see <a href="methods.html">Methods</a>.</p>
-          <nav class="jump-links" aria-label="Sections on this page"><a href="#start-here">Start here</a><a href="#ideas">Basics</a><a href="#introductions">Introductions</a><a href="#textbooks">Textbooks</a><a href="#classics">Classic papers</a><a href="#spectroscopy">Spectroscopy</a><a href="#software">Software</a><a href="#presenting">Presenting data</a></nav>
+          <nav class="jump-links" aria-label="Sections on this page"><a href="#start-here">Start here</a><a href="#ideas">Basics</a><a href="#introductions">Introductions</a><a href="#textbooks">Textbooks</a><a href="#classics">Classic papers</a><a href="#corral">Quantum corral</a><a href="#spectroscopy">Spectroscopy</a><a href="#software">Software</a><a href="#presenting">Presenting data</a></nav>
 
           <div class="pub-year" id="start-here"><h2 class="publication-group">Start here</h2>
           <div class="start-path-body">
@@ -60,7 +61,7 @@
             <li><a href="https://doi.org/10.1103/RevModPhys.59.615">Binnig and Rohrer’s Nobel lecture</a>, on how the instrument came about.</li>
             <li>The seven short notes in <a href="#ideas">A few basics</a>, just below.</li>
             <li><a href="https://doi.org/10.1007/978-3-662-45240-0">Voigtländer’s textbook</a>, read alongside your first&nbsp;measurements.</li>
-            <li><a href="https://doi.org/10.1126/science.262.5131.218">The quantum corral paper</a>, for what a d<i>I</i>/d<i>V</i> map can&nbsp;show.</li>
+            <li><a href="https://doi.org/10.1126/science.262.5131.218">The quantum corral paper</a>, for what a d<i>I</i>/d<i>V</i> map can show. There is also <a href="#corral">one to build</a> further down this&nbsp;page.</li>
           </ol>
           </div></div>
 
@@ -136,6 +137,21 @@
               <p>A <span class="nowrap">CO-terminated</span> tip resolves every bond in pentacene: the start of <span class="nowrap">bond-resolved</span> imaging.</p>
             </li>
           </ul></div>
+
+          <div class="pub-year" id="corral"><h2 class="publication-group">A quantum corral to build</h2>
+          <figure class="corral" data-atoms="# atoms" data-low="low" data-high="high">
+            <canvas role="img" aria-label="Simulated map of the electron density around iron atoms on copper: a ring of 48 atoms with circular standing waves inside it."></canvas>
+            <noscript><p>This picture needs JavaScript.</p></noscript>
+            <div class="corral-controls" hidden>
+              <div class="corral-buttons"><button type="button" data-do="ring"><span class="nowrap">48-atom</span> ring</button><button type="button" data-do="clear">Clear</button><button type="button" data-do="undo">Undo</button></div>
+              <label class="corral-bias"><span>Bias <i>V</i></span><input type="range" min="-400" max="400" step="10" value="0" aria-valuetext="0 mV"><output>0 mV</output></label>
+              <span class="corral-count" aria-live="polite"></span>
+            </div>
+            <figcaption>
+              <p>The 1993 corral, simulated in your browser: 48&nbsp;iron atoms in a ring on copper, with the standing waves of the electrons on its surface. Drag an atom to move it, or click an empty spot to add one. The bias sets the energy of the electrons, so it also sets how far apart the ripples&nbsp;are.</p>
+              <p class="corral-model">A simple model: free surface electrons (effective mass 0.38, band edge −0.45&nbsp;eV) scattered by atoms that also absorb part of each wave, as in <a href="https://doi.org/10.1038/369464a0">Heller et&nbsp;al. (1994)</a>. The ring has the published radius, 7.13&nbsp;nm. The effects of the tip and of temperature are left&nbsp;out.</p>
+            </figcaption>
+          </figure></div>
 
           <div class="pub-year" id="spectroscopy"><h2 class="publication-group">Spectroscopy</h2>
           <ul class="publications-list">
@@ -223,7 +239,7 @@
             <li><a href="https://www.linkedin.com/in/ziyi-wang-3a9643169" lang="en">LinkedIn</a></li>
             <li><a href="assets/ziyi-wang-cv.pdf" target="_blank" rel="noopener">CV&nbsp;(PDF)</a></li>
           </ul>
-          <p class="footer-meta"><span class="meta-items"><span>© 2026 Ziyi Wang</span><span>Updated December&nbsp;2026</span><span><a href="#top">Back to top</a></span></span></p>
+          <p class="footer-meta"><span class="meta-items"><span>© 2026 Ziyi Wang</span><span>Updated December&nbsp;2026</span><span class="about-wave"><a href="research.html#background-wave">About the moving background</a></span><span><a href="#top">Back to top</a></span></span></p>
         </div>
       </footer>
     </div>

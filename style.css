@@ -185,6 +185,14 @@ h1 + .project-index { margin-top: .85rem; }
   margin-top: clamp(0rem, .6vw, .45rem);
 }
 .research-topics .project-copy p { margin-top: 0; }
+/* What the hexagon behind the page is (research.html#background-wave) */
+.research-topics .project-copy .wave-note { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .9rem; align-items: center; margin-top: 1.1rem; color: var(--minor); font-size: .97rem; }
+.wave-note svg { color: var(--accent); }
+.wave-note .plus { fill: var(--accent); }
+.wave-note .minus { fill: var(--cool); }
+.with-touch { display: none; }
+@media (hover: none) { .with-cursor { display: none; } .with-touch { display: inline; } }
+@media (prefers-reduced-motion: reduce) { .research-topics .project-copy .wave-note, .about-wave { display: none; } }
 .project-links {
   grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem 1.7rem;
   margin-top: 1.2rem; padding-top: .95rem; border-top: 1px solid var(--line);
@@ -485,6 +493,24 @@ h1 + .project-index { margin-top: .85rem; }
 /* The gap before the badge is an en space in the text, so a badge that moves to a new line starts flush left. */
 .pub-role { margin: 0; }
 /* Resources: a short numbered reading order at the top of the starter kit. */
+/* The quantum corral to build (corral.js) */
+.corral { padding: 1.2rem 0 1.05rem; min-width: 0; }
+.corral canvas { display: block; width: 100%; height: clamp(20rem, 46vw, 28rem); border: 1px solid var(--line); border-radius: .45rem; background: #0d1216; cursor: crosshair; touch-action: pan-y pinch-zoom; }
+.corral canvas.over-atom { cursor: grab; }
+.corral canvas.holding { cursor: grabbing; }
+.corral-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem; margin-top: .8rem; }
+.corral-controls[hidden] { display: none; }
+.corral-buttons { display: flex; gap: .4rem; }
+.corral-buttons button { min-height: 2.45rem; padding: .4rem .8rem; border: 1px solid var(--line); border-radius: .35rem; background: var(--surface); color: var(--ink); font-size: .92rem; font-weight: 600; }
+.corral-buttons button:hover:not(:disabled) { border-color: var(--accent); }
+.corral-buttons button:disabled { opacity: .45; cursor: default; }
+.corral-bias { display: flex; align-items: center; gap: .7rem; color: var(--muted); font-size: .95rem; white-space: nowrap; }
+.corral-bias input { width: clamp(8rem, 18vw, 14rem); height: 2.45rem; accent-color: var(--accent); }
+.corral-bias output { min-width: 5.2em; color: var(--ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.corral-count { margin-left: auto; color: var(--minor); font-size: .92rem; font-variant-numeric: tabular-nums; }
+@media (max-width: 45rem) { .corral-count { margin-left: 0; } }
+.corral figcaption { margin-top: .75rem; color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
+.corral figcaption .corral-model { margin-top: .45rem; color: var(--minor); font-size: .93rem; }
 .start-path-lead { padding-top: 1.2rem; color: var(--muted); font-size: .95rem; }
 .start-path { margin: .55rem 0 0; padding-left: 1.45rem; color: var(--muted); font-size: 1.02rem; line-height: 1.55; }
 .start-path li { padding: .28rem 0 .28rem .2rem; }
@@ -555,22 +581,22 @@ html:has(.image-viewer[open]) { overflow: hidden; }
 .site-footer { position: relative; margin-top: clamp(1.5rem, 4vw, 3rem); border-top: 1px solid var(--line); }
 .footer-inner { position: relative; }
 /* A faint kagome lattice, the signature of the site, fades in towards the right. */
-.site-footer::before, .introduction::before, main:not(.profile-home)::before {
+.site-footer::before, main::before {
   content: ""; position: absolute; pointer-events: none;
   -webkit-mask: url("assets/kagome-lattice.svg") 0 0 / 32px auto repeat;
   mask: url("assets/kagome-lattice.svg") 0 0 / 32px auto repeat;
 }
 .site-footer::before { inset: 0; background: linear-gradient(90deg, transparent 40%, color-mix(in srgb, var(--accent) 16%, transparent)); }
-/* The glow behind the top of the home page, repeated on every other page. All pages share one box,
-   spanning the window and sized to the home introduction, so the lattice and glow line up from page to page. */
-main:not(.profile-home) { position: relative; isolation: isolate; }
-.introduction::before, main:not(.profile-home)::before {
+/* The glow behind the top of every page. All pages share one box, spanning the window and sized to the home
+   introduction, so the lattice and glow line up from page to page. It hangs on main, like the electron wave
+   below, so the two lattices always coincide. */
+main { position: relative; isolation: isolate; }
+main::before {
   z-index: -1; inset: 0 calc(50% - 50vw) auto; height: clamp(32rem, calc(26.2vw + 17.3rem), 44.25rem);
   background: radial-gradient(ellipse 60% 85% at 8% 30%, color-mix(in srgb, var(--accent) 17%, transparent), transparent 72%);
 }
-@media (max-width: 45rem) { .introduction::before, main:not(.profile-home)::before { height: 56rem; } }
+@media (max-width: 45rem) { main::before { height: 56rem; } }
 /* The electron wave on that lattice (electron-wave.js) lies behind the whole page content, from the same corner. */
-.profile-home { position: relative; isolation: isolate; }
 .electron-layer { position: absolute; z-index: -1; inset: 0 calc(50% - 50vw); overflow: hidden; pointer-events: none; }
 .electron-layer canvas { position: absolute; top: 0; left: 0; display: block; }
 .profile-home + .site-footer { margin-top: 0; }
@@ -721,6 +747,7 @@ main:not(.profile-home) { position: relative; isolation: isolate; }
 .selected-papers { list-style: none; margin: 0; padding: 0; }
 .selected-papers li + li { border-top: 1px solid var(--line); margin-top: .65rem; padding-top: .65rem; }
 .selected-papers p { margin-top: .22rem; color: var(--minor); font-size: .9rem; }
+.selected-papers .paper-point { color: var(--muted); font-size: .97rem; line-height: 1.45; }
 .selected-papers cite { color: var(--accent); font-weight: 650; }
 .latest-updates { list-style: none; margin: 0; padding: 0; }
 .latest-updates li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: .9rem; align-items: baseline; }
@@ -769,7 +796,7 @@ main:not(.profile-home) { position: relative; isolation: isolate; }
   .masthead { position: static; backdrop-filter: none; }
   .masthead nav, .nav-tools, .section-nav, .project-index, .skip-link, .gallery-picks, .gallery-controls,
   .pub-filter, .news-years, .jump-links, .image-viewer, .meta-items > span:last-child { display: none !important; }
-  .site-footer::before, .introduction::before, main:not(.profile-home)::before, .electron-layer { display: none; }
+  .site-footer::before, main::before, .electron-layer { display: none; }
   .research-topics article, .publications-list li, .talks-list li, .news-item, .news-featured, .method-grid article { break-inside: avoid; }
   a { text-decoration: none; }
 }

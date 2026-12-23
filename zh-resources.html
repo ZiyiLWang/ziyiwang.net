@@ -26,9 +26,10 @@
     <meta property="og:locale" content="zh_CN">
     <meta name="twitter:card" content="summary_large_image">
     <script>try{var t=localStorage.getItem('ziyi-theme');if(t==='light'){document.documentElement.dataset.theme=t;document.querySelectorAll('link[rel$=icon]').forEach(function(l){l.href=l.href.replace(/(favicon(-32)?|apple-touch-icon)\.(svg|png)/,'$1-light.$3')})}}catch(e){}</script>
-    <link rel="stylesheet" href="style.css?v=95bd6cbc">
+    <link rel="stylesheet" href="style.css?v=633d3a0d">
     <script src="gallery.js?v=abe24c6f" defer></script>
     <script src="electron-wave.js?v=a67bb98c" defer></script>
+    <script src="corral.js?v=831a4558" defer></script>
   </head>
   <body data-page="resources">
     <div class="page" id="top">
@@ -49,13 +50,13 @@
         <section class="content-section" id="stm-starter-kit" aria-labelledby="resources-title">
           <h1 id="resources-title">STM 入门资料</h1>
           <p class="section-intro">这里整理了一些我觉得有用的扫描隧道显微镜（STM）笔记和读物，供刚接触这项技术的同学参考：几个基本概念、可以进一步阅读的书籍、论文和软件，以及呈现 STM 数据的一些做法。想了解我在研究中如何使用这些方法，请见<span class="nowrap"><a href="zh-methods.html">实验方法</a>。</span></p>
-          <nav class="jump-links" aria-label="本页栏目"><a href="#start-here">从这里开始</a><a href="#ideas">基本概念</a><a href="#introductions">入门介绍</a><a href="#textbooks">教材</a><a href="#classics">经典论文</a><a href="#spectroscopy">隧道谱</a><a href="#software">软件</a><a href="#presenting">数据呈现</a></nav>
+          <nav class="jump-links" aria-label="本页栏目"><a href="#start-here">从这里开始</a><a href="#ideas">基本概念</a><a href="#introductions">入门介绍</a><a href="#textbooks">教材</a><a href="#classics">经典论文</a><a href="#corral">量子围栏</a><a href="#spectroscopy">隧道谱</a><a href="#software">软件</a><a href="#presenting">数据呈现</a></nav>
 
           <div class="pub-year" id="start-here"><h2 class="publication-group">从这里开始</h2>
           <div class="start-path-body">
           <p class="start-path-lead">前几周可以按这个顺序：</p>
           <ol class="start-path">
-            <li><span lang="en" translate="no">IBM</span> 在 <span lang="en" translate="no">YouTube</span> 上的两分钟定格动画<a href="https://www.youtube.com/watch?v=oSCX78-8-q0"><cite lang="en" class="nowrap">A Boy and&nbsp;His&nbsp;Atom</cite></a>，先直观看看 STM 能做<span class="nowrap">什么。</span></li>
+            <li><span lang="en" translate="no">IBM</span> 在 <span lang="en" translate="no">YouTube</span> 上的两分钟定格动画<a href="https://www.youtube.com/watch?v=oSCX78-8-q0"><cite lang="en" class="nowrap">A Boy and&nbsp;His&nbsp;Atom</cite></a>，先直观看看 STM 能做什么。打不开 YouTube 时，可以先玩玩本页下方的<a href="#corral">量子围栏</a><span class="nowrap">模拟。</span></li>
             <li><span lang="en" translate="no">Binnig</span> 和 <span lang="en" translate="no">Rohrer</span> 的<a href="https://doi.org/10.1103/RevModPhys.59.615">诺贝尔奖演讲</a>，了解这台仪器<span class="nowrap">的由来。</span></li>
             <li>下面<a href="#ideas">几个基本概念</a>中的七条<span class="nowrap">笔记。</span></li>
             <li><span lang="en" translate="no">Voigtländer</span> 的<a href="https://doi.org/10.1007/978-3-662-45240-0">教材</a>，可以边做实验<span class="nowrap">边读。</span></li>
@@ -135,6 +136,21 @@
               <p>用 CO 修饰的针尖分辨出并五苯中的每一根化学键，开启了键分辨<span class="nowrap">成像。</span></p>
             </li>
           </ul></div>
+
+          <div class="pub-year" id="corral"><h2 class="publication-group">搭一个量子围栏</h2>
+          <figure class="corral" data-atoms="# 个原子" data-low="低" data-high="高">
+            <canvas role="img" aria-label="铜表面铁原子周围电子态密度的模拟图：48 个原子围成一圈，圈内有环形驻波。"></canvas>
+            <noscript><p>此图需要启用 JavaScript。</p></noscript>
+            <div class="corral-controls" hidden>
+              <div class="corral-buttons"><button type="button" data-do="ring">48 原子圆环</button><button type="button" data-do="clear">清空</button><button type="button" data-do="undo">撤销</button></div>
+              <label class="corral-bias"><span>偏压 <i>V</i></span><input type="range" min="-400" max="400" step="10" value="0" aria-valuetext="0 mV"><output>0 mV</output></label>
+              <span class="corral-count" aria-live="polite"></span>
+            </div>
+            <figcaption>
+              <p>在浏览器里模拟 1993 年的量子围栏：48&nbsp;个铁原子在铜表面围成一圈，圈内是表面电子形成的驻波。拖动原子可以移动它，点击空白处可以再加一个。偏压决定电子的能量，也就决定了波纹的<span class="nowrap">间距。</span></p>
+              <p class="corral-model">这是一个简化模型：自由的表面电子（有效质量 0.38，带底 −0.45&nbsp;eV）被原子散射，同时有一部分被原子吸收，做法参考 <a href="https://doi.org/10.1038/369464a0" lang="en" translate="no">Heller et&nbsp;al. (1994)</a>。圆环半径取论文中的 7.13&nbsp;nm，没有计入针尖和温度的<span class="nowrap">影响。</span></p>
+            </figcaption>
+          </figure></div>
 
           <div class="pub-year" id="spectroscopy"><h2 class="publication-group">隧道谱</h2>
           <ul class="publications-list">
@@ -221,13 +237,13 @@
           </div>
           <ul class="footer-links">
             <li><a href="mailto:zw3203@columbia.edu">zw3203@columbia.edu</a></li>
-            <li><a href="https://scholar.google.com/citations?user=SzSAl_sAAAAJ&amp;hl=en" lang="en">Google Scholar</a></li>
             <li><a href="https://orcid.org/0000-0003-1049-5038" lang="en">ORCID</a></li>
+            <li><a href="https://scholar.google.com/citations?user=SzSAl_sAAAAJ&amp;hl=en" lang="en">Google Scholar</a></li>
             <li><a href="https://www.researchgate.net/profile/Ziyi-Wang-227" lang="en">ResearchGate</a></li>
             <li><a href="https://www.linkedin.com/in/ziyi-wang-3a9643169" lang="en">LinkedIn</a></li>
             <li><a href="assets/ziyi-wang-cv.pdf" target="_blank" rel="noopener">简历（PDF）</a></li>
           </ul>
-          <p class="footer-meta"><span class="meta-items"><span>© 2026 王子奕</span><span>更新于 2026 年 12 月</span><span><a href="#top">回到顶部</a></span></span></p>
+          <p class="footer-meta"><span class="meta-items"><span>© 2026 王子奕</span><span>更新于 2026 年 12 月</span><span class="about-wave"><a href="zh-research.html#background-wave">背景动画说明</a></span><span><a href="#top">回到顶部</a></span></span></p>
         </div>
       </footer>
     </div>
